@@ -145,7 +145,11 @@ export function EditorialHero({ brand, brandQuery, onOpenIgDemo }: EditorialHero
                   </p>
                 </div>
                 <span className="border border-white/30 bg-black/50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] backdrop-blur-xs">
-                  M – XXL
+                  {brand.mode === 'jewellery'
+                    ? '18K · 22K'
+                    : brand.catalog.items[0]?.sizes?.includes('4XL')
+                      ? 'S – 4XL'
+                      : 'M – XXL'}
                 </span>
               </div>
             </div>

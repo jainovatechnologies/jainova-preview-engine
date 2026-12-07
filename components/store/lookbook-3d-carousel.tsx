@@ -3,9 +3,9 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Play, Sparkles, ArrowUpRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Play, Sparkles, ArrowUpRight, MessageCircle } from 'lucide-react'
 import type { BrandConfig } from '@/src/config/types'
-import { formatINR } from '@/lib/utils'
+import { buildWhatsAppUrl, formatPrice } from '@/lib/utils'
 
 interface Lookbook3DCarouselProps {
   brand: BrandConfig
@@ -203,22 +203,41 @@ export function Lookbook3DCarousel({
                           onClick={(e) => e.stopPropagation()}
                           className="flex w-full items-center justify-between bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#111111] transition-opacity hover:opacity-90"
                         >
-                          <span>Shop This Look · {formatINR(slide.productPrice)}</span>
+                          <span>
+                            {brand.mode === 'jewellery' ? 'Shop Piece' : 'Shop This Look'} ·{' '}
+                            {formatPrice(slide.productPrice, brand.brand.currency)}
+                          </span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
-                        {slide.reelUrl && (
+                        {brand.mode === 'jewellery' ? (
                           <a
-                            href={slide.reelUrl}
+                            href={buildWhatsAppUrl(
+                              brand.brand.whatsappDigits,
+                              `Hi ${brand.brand.name} 👋 I'd like to inquire about ${slide.productName} (${formatPrice(slide.productPrice, brand.brand.currency)}).`
+                            )}
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="flex w-full items-center justify-center gap-1.5 border border-white/35 bg-black/45 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-xs hover:bg-black/65"
+                            className="flex w-full items-center justify-center gap-1.5 border border-white/35 bg-black/50 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-xs hover:bg-black/70"
                           >
-                            <Play className="h-3 w-3 fill-current" />
-                            {slide.reelUrl.includes('youtube.com')
-                              ? 'Watch Boutique Video'
-                              : 'Watch Reel on Instagram'}
+                            <MessageCircle className="h-3 w-3" />
+                            Inquire on WhatsApp
                           </a>
+                        ) : (
+                          slide.reelUrl && (
+                            <a
+                              href={slide.reelUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="flex w-full items-center justify-center gap-1.5 border border-white/35 bg-black/45 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-xs hover:bg-black/65"
+                            >
+                              <Play className="h-3 w-3 fill-current" />
+                              {slide.reelUrl.includes('youtube.com')
+                                ? 'Watch Boutique Video'
+                                : 'Watch Reel on Instagram'}
+                            </a>
+                          )
                         )}
                       </div>
                     )}

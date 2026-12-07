@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
 import {
+  Cinzel,
   DM_Sans,
   Instrument_Serif,
   Inter,
@@ -21,6 +22,13 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
+  display: 'swap',
+})
+
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-cinzel',
   display: 'swap',
 })
 
@@ -77,6 +85,7 @@ export default function RootLayout({
     jakarta.variable,
     inter.variable,
     jost.variable,
+    cinzel.variable,
     instrumentSerif.variable,
     dmSans.variable,
   ].join(' ')

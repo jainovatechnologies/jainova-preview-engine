@@ -102,10 +102,14 @@ export function ReviewsMarquee({ brand, onOpenIgDemo }: ReviewsMarqueeProps) {
               className="text-[11px] font-bold uppercase tracking-[0.2em]"
               style={{ color: 'var(--badge-ink)' }}
             >
-              WHATSAPP STYLING &amp; PREPAID CONCIERGE
+              {brand.mode === 'jewellery'
+                ? 'WHATSAPP JEWELLERY CONCIERGE · DUBAI'
+                : 'WHATSAPP STYLING & ORDER CONCIERGE'}
             </p>
             <h3 className="font-heading mt-2 text-2xl sm:text-4xl">
-              Unsure between L and XL? Get live garment measurements on WhatsApp in 2 minutes.
+              {brand.mode === 'jewellery'
+                ? 'Want today’s live gold price, gram weight, or custom ring sizing? Message our Al Karama specialists.'
+                : 'Unsure about your exact size? Get live garment measurements on WhatsApp in 2 minutes.'}
             </h3>
             <p className="mt-2 text-sm" style={{ color: 'var(--ink-muted)' }}>
               Direct from our {brand.brand.landmark} team · {brand.brand.whatsappDisplay}

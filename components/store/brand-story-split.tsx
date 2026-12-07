@@ -102,12 +102,14 @@ export function BrandStorySplit({ brand }: BrandStorySplitProps) {
             ))}
           </div>
 
-          {/* 3 Craftsmanship Highlights */}
+          {/* Craftsmanship Highlights / Signature Perks */}
           <div
-            className="mt-8 grid gap-4 border-y py-6 sm:grid-cols-3"
+            className={`mt-8 grid gap-4 border-y py-6 ${
+              brand.brand.perks ? 'sm:grid-cols-2' : 'sm:grid-cols-3'
+            }`}
             style={{ borderColor: 'var(--border)' }}
           >
-            {story.highlights.map((h) => (
+            {(brand.brand.perks ?? story.highlights).map((h) => (
               <div key={h.title}>
                 <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--badge-ink)' }} />

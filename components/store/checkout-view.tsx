@@ -13,11 +13,12 @@ import {
   MessageCircle,
   Truck,
   ShoppingBag,
+  Building2,
 } from 'lucide-react'
 import type { BrandConfig } from '@/src/config/types'
 import { StoreFrame } from './store-frame'
 import { useCart } from '@/components/cart-context'
-import { buildWhatsAppUrl, formatINR } from '@/lib/utils'
+import { buildWhatsAppUrl, formatPrice, formatTabbyInstallment } from '@/lib/utils'
 
 interface CheckoutViewProps {
   brand: BrandConfig
@@ -26,52 +27,62 @@ interface CheckoutViewProps {
 
 function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
   const { lines, subtotal, totalCount } = useCart()
-  const [paymentMethod, setPaymentMethod] = useState<'upi' | 'card' | 'cod'>('upi')
+  const isUAE = Boolean(brand.brand.uaeEmirates && brand.brand.uaeEmirates.length > 0)
+  const currency = brand.brand.currency ?? 'INR'
+  const [paymentMethod, setPaymentMethod] = useState<'upi' | 'card' | 'cod' | 'tabby' | 'bank'>(
+    isUAE ? 'tabby' : 'upi'
+  )
   const [fullName, setFullName] = useState('')
   const [phone, setPhone] = useState('')
   const [address, setAddress] = useState('')
-  const [city, setCity] = useState('')
+  const [city, setCity] = useState(brand.brand.uaeEmirates?.[0] ?? '')
   const [pincode, setPincode] = useState('')
   const [copiedUpi, setCopiedUpi] = useState(false)
 
   const qs = brandQuery ? `?brand=${encodeURIComponent(brandQuery)}` : ''
   const threshold = brand.brand.freeShippingThreshold ?? 2999
-  const shippingFee = subtotal >= threshold || subtotal === 0 ? 0 : 199
+  const shippingFee = subtotal >= threshold || subtotal === 0 ? 0 : isUAE ? 25 : 199
   const grandTotal = subtotal + shippingFee
 
   const orderItemsSummary = lines
     .map(
       (l, i) =>
-        `${i + 1}. ${l.item.name} (Size: ${l.size}) x${l.quantity} — ${formatINR(
-          l.item.price * l.quantity
+        `${i + 1}. ${l.item.name} (${l.size}${l.item.weightGrams ? ` · ${l.item.weightGrams}` : ''}) x${l.quantity} — ${formatPrice(
+          l.item.price * l.quantity,
+          currency
         )}`
     )
     .join('\n')
 
+  const paymentLabel =
+    paymentMethod === 'tabby'
+      ? `Tabby Pay-in-4 (4 × ${formatTabbyInstallment(grandTotal)} interest-free)`
+      : paymentMethod === 'bank'
+        ? 'UAE Bank Transfer'
+        : paymentMethod === 'upi'
+          ? 'Prepaid UPI (GPay / PhonePe / Paytm)'
+          : paymentMethod === 'card'
+            ? 'Credit / Debit Card Link'
+            : 'Cash on Delivery (Confirmed via WhatsApp)'
+
   const whatsappMessage = [
     `Hello ${brand.brand.name} 👋`,
-    `NEW ${paymentMethod === 'cod' ? 'COD (WHATSAPP VERIFIED)' : 'PREPAID'} ORDER CONFIRMATION`,
+    `NEW ${paymentMethod === 'cod' ? 'COD (WHATSAPP VERIFIED)' : 'ORDER'} CONFIRMATION`,
     `────────────────────`,
     orderItemsSummary,
     `────────────────────`,
-    `Subtotal: ${formatINR(subtotal)}`,
-    `Express Insured Shipping: ${shippingFee === 0 ? 'FREE' : formatINR(shippingFee)}`,
-    `Total Payable: ${formatINR(grandTotal)}`,
-    `Payment Mode: ${
-      paymentMethod === 'upi'
-        ? 'Prepaid UPI (GPay / PhonePe / Paytm)'
-        : paymentMethod === 'card'
-          ? 'Prepaid Card Link'
-          : 'Cash on Delivery (Confirmed via WhatsApp)'
-    }`,
+    `Subtotal: ${formatPrice(subtotal, currency)}`,
+    `Insured Delivery: ${shippingFee === 0 ? 'FREE' : formatPrice(shippingFee, currency)}`,
+    `Total Payable: ${formatPrice(grandTotal, currency)}`,
+    `Payment Mode: ${paymentLabel}`,
     '',
-    `Shipping Details:`,
+    `Delivery Details:`,
     `Name: ${fullName.trim() || 'Not provided'}`,
     `Phone: ${phone.trim() || 'Not provided'}`,
     `Address: ${address.trim() || 'Not provided'}`,
-    `City / Pincode: ${[city.trim(), pincode.trim()].filter(Boolean).join(' - ') || 'Not provided'}`,
+    `${isUAE ? 'Emirate' : 'City / Pincode'}: ${[city.trim(), pincode.trim()].filter(Boolean).join(' - ') || 'Not provided'}`,
     '',
-    `Please confirm UPI/Card payment receipt & share dispatch tracking.`,
+    `Please confirm availability & share payment / dispatch details.`,
   ].join('\n')
 
   const whatsappUrl = buildWhatsAppUrl(brand.brand.whatsappDigits, whatsappMessage)
@@ -128,7 +139,9 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
               className="border p-6 sm:p-8"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
             >
-              <h2 className="font-heading text-2xl">1. Delivery Details (Pan-India)</h2>
+              <h2 className="font-heading text-2xl">
+                1. {isUAE ? 'UAE Delivery Details' : 'Delivery Details (Pan-India)'}
+              </h2>
               <p className="mt-1 text-xs" style={{ color: 'var(--ink-muted)' }}>
                 Insured express dispatch within 24 hours from {brand.brand.landmark},{' '}
                 {brand.brand.city}.
@@ -188,31 +201,50 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
                 </div>
                 <div>
                   <label className="block text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--ink-muted)' }}>
-                    City
+                    {isUAE ? 'UAE Emirate' : 'City'}
                   </label>
-                  <input
-                    type="text"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    placeholder="Jaipur / Delhi / Mumbai"
-                    className="mt-1.5 w-full border px-3.5 py-3 text-xs outline-none"
-                    style={{
-                      borderColor: 'var(--border-strong)',
-                      backgroundColor: 'var(--bg)',
-                      color: 'var(--ink)',
-                    }}
-                  />
+                  {isUAE && brand.brand.uaeEmirates ? (
+                    <select
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      className="mt-1.5 w-full border px-3.5 py-3 text-xs outline-none"
+                      style={{
+                        borderColor: 'var(--border-strong)',
+                        backgroundColor: 'var(--bg)',
+                        color: 'var(--ink)',
+                      }}
+                    >
+                      {brand.brand.uaeEmirates.map((em) => (
+                        <option key={em} value={em} style={{ color: '#111' }}>
+                          {em}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      type="text"
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      placeholder="Jaipur / Delhi / Mumbai"
+                      className="mt-1.5 w-full border px-3.5 py-3 text-xs outline-none"
+                      style={{
+                        borderColor: 'var(--border-strong)',
+                        backgroundColor: 'var(--bg)',
+                        color: 'var(--ink)',
+                      }}
+                    />
+                  )}
                 </div>
                 <div>
                   <label className="block text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--ink-muted)' }}>
-                    Pincode
+                    {isUAE ? 'Area / Building' : 'Pincode'}
                   </label>
                   <input
                     type="text"
-                    maxLength={6}
+                    maxLength={isUAE ? 40 : 6}
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value)}
-                    placeholder="302017"
+                    placeholder={isUAE ? 'e.g. Al Karama, Bur Dubai' : '302017'}
                     className="mt-1.5 w-full border px-3.5 py-3 text-xs outline-none"
                     style={{
                       borderColor: 'var(--border-strong)',
@@ -230,72 +262,136 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
             >
               <h2 className="font-heading text-2xl">
-                2. {brand.brand.codEnabled ? 'Payment Method (Prepaid or Verified COD)' : 'Prepaid Payment Method'}
+                2.{' '}
+                {isUAE
+                  ? 'Payment Method (Tabby BNPL / Card / Bank)'
+                  : brand.brand.codEnabled
+                    ? 'Payment Method (Prepaid or Verified COD)'
+                    : 'Prepaid Payment Method'}
               </h2>
               <p className="mt-1 text-xs" style={{ color: 'var(--ink-muted)' }}>
                 {brand.brand.policyLine}
               </p>
 
-              <div className={`mt-5 grid gap-3 ${brand.brand.codEnabled ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod('upi')}
-                  className="flex items-center gap-3 border p-4 text-left transition-colors"
-                  style={{
-                    borderColor: paymentMethod === 'upi' ? 'var(--ink)' : 'var(--border-strong)',
-                    backgroundColor:
-                      paymentMethod === 'upi' ? 'var(--surface-elevated)' : 'transparent',
-                  }}
-                >
-                  <Smartphone className="h-5 w-5 shrink-0" />
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider">UPI Instant</p>
-                    <p className="mt-0.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                      GPay, PhonePe, Paytm
-                    </p>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPaymentMethod('card')}
-                  className="flex items-center gap-3 border p-4 text-left transition-colors"
-                  style={{
-                    borderColor: paymentMethod === 'card' ? 'var(--ink)' : 'var(--border-strong)',
-                    backgroundColor:
-                      paymentMethod === 'card' ? 'var(--surface-elevated)' : 'transparent',
-                  }}
-                >
-                  <CreditCard className="h-5 w-5 shrink-0" />
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-wider">Card Prepaid</p>
-                    <p className="mt-0.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                      Credit / Debit Card link
-                    </p>
-                  </div>
-                </button>
-
-                {brand.brand.codEnabled && (
+              {isUAE ? (
+                <div className="mt-5 grid gap-3 sm:grid-cols-3">
                   <button
                     type="button"
-                    onClick={() => setPaymentMethod('cod')}
+                    onClick={() => setPaymentMethod('tabby')}
                     className="flex items-center gap-3 border p-4 text-left transition-colors"
                     style={{
-                      borderColor: paymentMethod === 'cod' ? 'var(--ink)' : 'var(--border-strong)',
+                      borderColor: paymentMethod === 'tabby' ? 'var(--ink)' : 'var(--border-strong)',
                       backgroundColor:
-                        paymentMethod === 'cod' ? 'var(--surface-elevated)' : 'transparent',
+                        paymentMethod === 'tabby' ? 'var(--surface-elevated)' : 'transparent',
                     }}
                   >
-                    <Banknote className="h-5 w-5 shrink-0" />
+                    <Smartphone className="h-5 w-5 shrink-0" />
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider">COD Verified</p>
+                      <p className="text-xs font-bold uppercase tracking-wider">Tabby Pay-in-4</p>
                       <p className="mt-0.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                        1-Tap WhatsApp Confirm
+                        4 × {formatTabbyInstallment(grandTotal)}
                       </p>
                     </div>
                   </button>
-                )}
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('card')}
+                    className="flex items-center gap-3 border p-4 text-left transition-colors"
+                    style={{
+                      borderColor: paymentMethod === 'card' ? 'var(--ink)' : 'var(--border-strong)',
+                      backgroundColor:
+                        paymentMethod === 'card' ? 'var(--surface-elevated)' : 'transparent',
+                    }}
+                  >
+                    <CreditCard className="h-5 w-5 shrink-0" />
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider">Card / Apple Pay</p>
+                      <p className="mt-0.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                        Visa / Mastercard link
+                      </p>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('bank')}
+                    className="flex items-center gap-3 border p-4 text-left transition-colors"
+                    style={{
+                      borderColor: paymentMethod === 'bank' ? 'var(--ink)' : 'var(--border-strong)',
+                      backgroundColor:
+                        paymentMethod === 'bank' ? 'var(--surface-elevated)' : 'transparent',
+                    }}
+                  >
+                    <Building2 className="h-5 w-5 shrink-0" />
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider">Bank Transfer</p>
+                      <p className="mt-0.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                        UAE IBAN Instant
+                      </p>
+                    </div>
+                  </button>
+                </div>
+              ) : (
+                <div className={`mt-5 grid gap-3 ${brand.brand.codEnabled ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('upi')}
+                    className="flex items-center gap-3 border p-4 text-left transition-colors"
+                    style={{
+                      borderColor: paymentMethod === 'upi' ? 'var(--ink)' : 'var(--border-strong)',
+                      backgroundColor:
+                        paymentMethod === 'upi' ? 'var(--surface-elevated)' : 'transparent',
+                    }}
+                  >
+                    <Smartphone className="h-5 w-5 shrink-0" />
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider">UPI Instant</p>
+                      <p className="mt-0.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                        GPay, PhonePe, Paytm
+                      </p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('card')}
+                    className="flex items-center gap-3 border p-4 text-left transition-colors"
+                    style={{
+                      borderColor: paymentMethod === 'card' ? 'var(--ink)' : 'var(--border-strong)',
+                      backgroundColor:
+                        paymentMethod === 'card' ? 'var(--surface-elevated)' : 'transparent',
+                    }}
+                  >
+                    <CreditCard className="h-5 w-5 shrink-0" />
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider">Card Prepaid</p>
+                      <p className="mt-0.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                        Credit / Debit Card link
+                      </p>
+                    </div>
+                  </button>
+
+                  {brand.brand.codEnabled && (
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('cod')}
+                      className="flex items-center gap-3 border p-4 text-left transition-colors"
+                      style={{
+                        borderColor: paymentMethod === 'cod' ? 'var(--ink)' : 'var(--border-strong)',
+                        backgroundColor:
+                          paymentMethod === 'cod' ? 'var(--surface-elevated)' : 'transparent',
+                      }}
+                    >
+                      <Banknote className="h-5 w-5 shrink-0" />
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-wider">COD Verified</p>
+                        <p className="mt-0.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                          1-Tap WhatsApp Confirm
+                        </p>
+                      </div>
+                    </button>
+                  )}
+                </div>
+              )}
 
               {paymentMethod === 'cod' && brand.brand.codEnabled && (
                 <div
@@ -358,7 +454,7 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
                         Size: {line.size} · Qty: {line.quantity}
                       </p>
                       <p className="mt-auto text-sm font-bold">
-                        {formatINR(line.item.price * line.quantity)}
+                        {formatPrice(line.item.price * line.quantity, currency)}
                       </p>
                     </div>
                   </div>
@@ -368,21 +464,21 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
               <div className="mt-5 space-y-2.5 text-sm">
                 <div className="flex justify-between" style={{ color: 'var(--ink-muted)' }}>
                   <span>Subtotal</span>
-                  <span>{formatINR(subtotal)}</span>
+                  <span>{formatPrice(subtotal, currency)}</span>
                 </div>
                 <div className="flex justify-between" style={{ color: 'var(--ink-muted)' }}>
                   <span className="inline-flex items-center gap-1.5">
                     <Truck className="h-3.5 w-3.5" />
-                    Insured Pan-India Express
+                    {isUAE ? 'Next-Day Insured UAE Delivery' : 'Insured Pan-India Express'}
                   </span>
-                  <span>{shippingFee === 0 ? 'FREE' : formatINR(shippingFee)}</span>
+                  <span>{shippingFee === 0 ? 'FREE' : formatPrice(shippingFee, currency)}</span>
                 </div>
                 <div
                   className="flex justify-between border-t pt-3 text-base font-extrabold"
                   style={{ borderColor: 'var(--border)' }}
                 >
-                  <span>Total Payable (Prepaid)</span>
-                  <span>{formatINR(grandTotal)}</span>
+                  <span>Total Payable</span>
+                  <span>{formatPrice(grandTotal, currency)}</span>
                 </div>
               </div>
 
@@ -397,14 +493,16 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
                 }}
               >
                 <MessageCircle className="h-4 w-4" />
-                {paymentMethod === 'cod'
-                  ? 'Verify & Confirm COD Order on WhatsApp'
-                  : 'Confirm Prepaid Order on WhatsApp'}
+                {isUAE
+                  ? 'Confirm Order on WhatsApp (+971)'
+                  : paymentMethod === 'cod'
+                    ? 'Verify & Confirm COD Order on WhatsApp'
+                    : 'Confirm Prepaid Order on WhatsApp'}
               </a>
 
               <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
                 <ShieldCheck className="h-3.5 w-3.5" />
-                Direct to {brand.brand.whatsappDisplay} · Verified WTP Mall Flagship
+                Direct to {brand.brand.whatsappDisplay} · {brand.brand.landmark}
               </p>
             </div>
           </div>

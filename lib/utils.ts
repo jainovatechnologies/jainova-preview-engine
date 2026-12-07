@@ -13,6 +13,21 @@ export function formatINR(amount: number): string {
   }).format(amount)
 }
 
+export function formatPrice(amount: number, currency: 'INR' | 'AED' = 'INR'): string {
+  if (currency === 'AED') {
+    const formatted = new Intl.NumberFormat('en-AE', {
+      maximumFractionDigits: 0,
+    }).format(amount)
+    return `AED ${formatted}`
+  }
+  return formatINR(amount)
+}
+
+export function formatTabbyInstallment(amount: number): string {
+  const part = amount / 4
+  return `AED ${part.toFixed(2)}`
+}
+
 export function buildWhatsAppUrl(phoneDigits: string, message: string): string {
   const clean = phoneDigits.replace(/\D/g, '')
   const withCountry = clean.length === 10 ? `91${clean}` : clean

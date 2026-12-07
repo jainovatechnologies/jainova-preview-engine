@@ -6,7 +6,7 @@ import { motion } from 'framer-motion'
 import { Heart, ShoppingBag, Check, ArrowRight, Clock, CalendarPlus } from 'lucide-react'
 import type { BrandConfig, CatalogItem } from '@/src/config/types'
 import { useCart } from '@/components/cart-context'
-import { formatINR } from '@/lib/utils'
+import { formatPrice, formatTabbyInstallment } from '@/lib/utils'
 
 interface FeaturedArrivalsProps {
   brand: BrandConfig
@@ -138,6 +138,11 @@ export function FeaturedArrivals({
                   {/* Top Badges + Wishlist */}
                   <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2">
                     <div className="flex flex-col gap-1.5">
+                      {item.karat && (
+                        <span className="bg-[#0D5C63]/95 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-xs">
+                          {item.karat}{item.weightGrams ? ` · ${item.weightGrams}` : ''}
+                        </span>
+                      )}
                       {item.badge && (
                         <span className="bg-black/80 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-xs">
                           {item.badge}
@@ -235,17 +240,30 @@ export function FeaturedArrivals({
 
                   <div className="mt-2 flex items-baseline gap-2">
                     <span className="text-sm font-extrabold" style={{ color: 'var(--ink)' }}>
-                      {formatINR(item.price)}
+                      {formatPrice(item.price, brand.brand.currency)}
                     </span>
                     {item.mrp && item.mrp > item.price && (
                       <span
                         className="text-xs line-through opacity-55"
                         style={{ color: 'var(--ink-muted)' }}
                       >
-                        {formatINR(item.mrp)}
+                        {formatPrice(item.mrp, brand.brand.currency)}
                       </span>
                     )}
                   </div>
+
+                  {brand.brand.tabbyEnabled && (
+                    <p
+                      className="mt-1.5 inline-flex items-center gap-1.5 self-start rounded-xs px-2 py-0.5 text-[10px] font-semibold"
+                      style={{
+                        backgroundColor: 'var(--accent-soft)',
+                        color: 'var(--accent)',
+                      }}
+                    >
+                      <span>4 × {formatTabbyInstallment(item.price)}</span>
+                      <span className="opacity-70">with Tabby</span>
+                    </p>
+                  )}
 
                   {/* Mobile Always-Visible Quick Add / Clinic Selector */}
                   {isClinic ? (

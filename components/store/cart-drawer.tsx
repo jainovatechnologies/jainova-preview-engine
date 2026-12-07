@@ -15,7 +15,7 @@ import {
 import type { BrandConfig } from '@/src/config/types'
 import type { ThemePreset } from '@/src/themes/presets'
 import { useCart } from '@/components/cart-context'
-import { buildWhatsAppUrl, cn, formatINR } from '@/lib/utils'
+import { buildWhatsAppUrl, cn, formatPrice } from '@/lib/utils'
 
 interface CartDrawerProps {
   brand: BrandConfig
@@ -42,6 +42,7 @@ export function CartDrawer({ brand, theme, brandQuery }: CartDrawerProps) {
 
   if (!isOpen) return null
 
+  const currency = brand.brand.currency ?? 'INR'
   const threshold = brand.brand.freeShippingThreshold ?? 2999
   const remaining = Math.max(0, threshold - subtotal)
   const progressPct = Math.min(100, Math.round((subtotal / threshold) * 100))
@@ -53,12 +54,15 @@ export function CartDrawer({ brand, theme, brandQuery }: CartDrawerProps) {
 
   const quickWaMsg = [
     `Hello ${brand.brand.name} 👋`,
-    `I'd like to order (Prepaid UPI / Card):`,
+    `I'd like to confirm my order:`,
     ...lines.map(
       (l, i) =>
-        `${i + 1}. ${l.item.name} (${l.size}) x${l.quantity} — ${formatINR(l.item.price * l.quantity)}`
+        `${i + 1}. ${l.item.name} (${l.size}) x${l.quantity} — ${formatPrice(
+          l.item.price * l.quantity,
+          currency
+        )}`
     ),
-    `Subtotal: ${formatINR(subtotal)}`,
+    `Subtotal: ${formatPrice(subtotal, currency)}`,
   ].join('\n')
 
   return (
@@ -106,8 +110,10 @@ export function CartDrawer({ brand, theme, brandQuery }: CartDrawerProps) {
             <span className="inline-flex items-center gap-1.5">
               <Truck className="h-3.5 w-3.5" />
               {remaining === 0
-                ? 'Free Insured Pan-India Express Shipping Unlocked!'
-                : `Add ${formatINR(remaining)} more for Free Express Shipping`}
+                ? brand.mode === 'jewellery'
+                  ? 'Free Next-Day Insured UAE Delivery Unlocked!'
+                  : 'Free Insured Pan-India Express Shipping Unlocked!'
+                : `Add ${formatPrice(remaining, currency)} more for Free Express Shipping`}
             </span>
             <span>{progressPct}%</span>
           </div>
@@ -194,7 +200,7 @@ export function CartDrawer({ brand, theme, brandQuery }: CartDrawerProps) {
 
                     <div className="mt-auto flex items-center justify-between pt-3">
                       <span className="text-sm font-bold">
-                        {formatINR(line.item.price * line.quantity)}
+                        {formatPrice(line.item.price * line.quantity, currency)}
                       </span>
 
                       <div
@@ -237,7 +243,7 @@ export function CartDrawer({ brand, theme, brandQuery }: CartDrawerProps) {
               <span className="text-xs uppercase tracking-wider" style={{ color: 'var(--ink-muted)' }}>
                 Subtotal (Prepaid)
               </span>
-              <span className="text-lg font-extrabold">{formatINR(subtotal)}</span>
+              <span className="text-lg font-extrabold">{formatPrice(subtotal, currency)}</span>
             </div>
 
             <Link

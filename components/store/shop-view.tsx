@@ -6,7 +6,7 @@ import { Heart, ShoppingBag, SlidersHorizontal, Check } from 'lucide-react'
 import type { BrandConfig, CatalogItem } from '@/src/config/types'
 import { StoreFrame } from './store-frame'
 import { useCart } from '@/components/cart-context'
-import { formatINR } from '@/lib/utils'
+import { formatPrice, formatTabbyInstallment } from '@/lib/utils'
 
 interface ShopViewProps {
   brand: BrandConfig
@@ -21,7 +21,12 @@ function ShopCatalogInner({ brand, brandQuery, initialCategory }: ShopViewProps)
     return ['All', ...unique]
   }, [brand.catalog.items])
 
+  const isJewellery = brand.mode === 'jewellery'
+
   const availableSizes = useMemo(() => {
+    if (isJewellery) {
+      return ['ALL', '18K', '22K', 'Diamond']
+    }
     const ordered = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL']
     const found = new Set<string>()
     for (const item of brand.catalog.items) {
@@ -29,7 +34,7 @@ function ShopCatalogInner({ brand, brandQuery, initialCategory }: ShopViewProps)
     }
     const sorted = ordered.filter((s) => found.has(s))
     return ['ALL', ...(sorted.length > 0 ? sorted : ['M', 'L', 'XL', 'XXL'])]
-  }, [brand.catalog.items])
+  }, [brand.catalog.items, isJewellery])
 
   const [activeCategory, setActiveCategory] = useState(
     initialCategory && categories.includes(initialCategory) ? initialCategory : 'All'
@@ -47,7 +52,13 @@ function ShopCatalogInner({ brand, brandQuery, initialCategory }: ShopViewProps)
       list = list.filter((i) => i.category === activeCategory)
     }
     if (sizeFilter !== 'ALL') {
-      list = list.filter((i) => !i.sizes || i.sizes.includes(sizeFilter))
+      if (isJewellery) {
+        list = list.filter((i) =>
+          (i.karat ?? i.spec ?? '').toLowerCase().includes(sizeFilter.toLowerCase())
+        )
+      } else {
+        list = list.filter((i) => !i.sizes || i.sizes.includes(sizeFilter))
+      }
     }
     if (sortBy === 'price-asc') {
       list.sort((a, b) => a.price - b.price)
@@ -111,7 +122,7 @@ function ShopCatalogInner({ brand, brandQuery, initialCategory }: ShopViewProps)
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span className="text-[10px] font-bold uppercase tracking-wider opacity-60 mr-1">
-              Size:
+              {isJewellery ? 'Purity:' : 'Size:'}
             </span>
             {availableSizes.map((sz) => (
               <button
@@ -200,11 +211,25 @@ function ShopCatalogInner({ brand, brandQuery, initialCategory }: ShopViewProps)
                   {item.name}
                 </Link>
                 <div className="mt-1.5 flex items-baseline gap-2">
-                  <span className="text-sm font-extrabold">{formatINR(item.price)}</span>
+                  <span className="text-sm font-extrabold">
+                    {formatPrice(item.price, brand.brand.currency)}
+                  </span>
                   {item.mrp && item.mrp > item.price && (
-                    <span className="text-xs line-through opacity-55">{formatINR(item.mrp)}</span>
+                    <span className="text-xs line-through opacity-55">
+                      {formatPrice(item.mrp, brand.brand.currency)}
+                    </span>
                   )}
                 </div>
+                {item.karat && (
+                  <p className="mt-1 text-[11px] font-semibold" style={{ color: 'var(--badge-ink)' }}>
+                    {item.karat}{item.weightGrams ? ` · Net Wt: ${item.weightGrams}` : ''}
+                  </p>
+                )}
+                {brand.brand.tabbyEnabled && (
+                  <p className="mt-0.5 text-[10px]" style={{ color: 'var(--ink-muted)' }}>
+                    4 × {formatTabbyInstallment(item.price)} with Tabby
+                  </p>
+                )}
 
                 {item.sizes && (
                   <div className="mt-3 flex flex-wrap gap-1">

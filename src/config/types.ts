@@ -2,6 +2,7 @@ export type ThemePresetId =
   | 'dark-editorial-luxury'
   | 'warm-royal-ethnic'
   | 'clean-clinical-trust'
+  | 'dubai-luxury-jewellery'
 
 export type ColorMode = 'light' | 'dark'
 
@@ -32,6 +33,8 @@ export interface CatalogItem {
   badge?: string
   sizes?: string[]
   colors?: string[]
+  karat?: string
+  weightGrams?: string
   duration?: string
   spec?: string
   fabric?: string
@@ -126,6 +129,11 @@ export interface BrandConfig {
     codEnabled?: boolean
     codNote?: string
     ratingBadge?: string
+    currency?: 'INR' | 'AED'
+    goldRates?: { label: string; rate: string }[]
+    tabbyEnabled?: boolean
+    uaeEmirates?: string[]
+    perks?: { title: string; desc: string }[]
   }
   hero: {
     eyebrow: string

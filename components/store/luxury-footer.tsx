@@ -101,27 +101,22 @@ export function LuxuryFooter({ brand, theme, brandQuery }: LuxuryFooterProps) {
                 <>
                   <li>
                     <Link href={appendQs('/shop')} className="hover:underline">
-                      All Arrivals
+                      All Collections
                     </Link>
                   </li>
-                  <li>
-                    <Link href={appendQs('/shop?category=Outerwear')} className="hover:underline">
-                      Imported Suede
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={appendQs('/shop?category=Signature')} className="hover:underline">
-                      Korean Leather
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href={appendQs('/shop?category=Knitwear')} className="hover:underline">
-                      Knit Sweaters
-                    </Link>
-                  </li>
+                  {(brand.categories ?? []).slice(0, 3).map((cat) => (
+                    <li key={cat.id}>
+                      <Link
+                        href={appendQs(`/shop?category=${encodeURIComponent(cat.categoryFilter)}`)}
+                        className="hover:underline"
+                      >
+                        {cat.title}
+                      </Link>
+                    </li>
+                  ))}
                   <li>
                     <Link href={appendQs('/checkout')} className="hover:underline">
-                      Prepaid Checkout
+                      Checkout
                     </Link>
                   </li>
                 </>
@@ -222,8 +217,8 @@ export function LuxuryFooter({ brand, theme, brandQuery }: LuxuryFooterProps) {
           style={{ borderColor: 'var(--border)' }}
         >
           <p className="text-xs" style={{ color: 'var(--ink-muted)' }}>
-            © {new Date().getFullYear()} {brand.brand.name}. All rights reserved · Pan-India
-            Prepaid Delivery.
+            © {new Date().getFullYear()} {brand.brand.name}. All rights reserved ·{' '}
+            {brand.brand.policyLine}.
           </p>
 
           <a

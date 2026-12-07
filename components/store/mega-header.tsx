@@ -17,7 +17,7 @@ import type { BrandConfig } from '@/src/config/types'
 import type { ThemePreset } from '@/src/themes/presets'
 import { useThemeMode } from '@/components/theme-context'
 import { useCart } from '@/components/cart-context'
-import { cn, formatINR } from '@/lib/utils'
+import { cn, formatPrice } from '@/lib/utils'
 
 interface MegaHeaderProps {
   brand: BrandConfig
@@ -80,12 +80,50 @@ export function MegaHeader({ brand, theme, brandQuery, onOpenIgDemo }: MegaHeade
         <div
           className="px-4 py-2 text-center text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em]"
           style={{
-            backgroundColor: colorMode === 'dark' ? '#16161B' : '#111111',
-            color: colorMode === 'dark' ? '#DFC48F' : '#FAF9F7',
+            backgroundColor:
+              brand.preset === 'dubai-luxury-jewellery'
+                ? '#0D5C63'
+                : colorMode === 'dark'
+                  ? '#16161B'
+                  : '#111111',
+            color:
+              brand.preset === 'dubai-luxury-jewellery'
+                ? '#FAF9F6'
+                : colorMode === 'dark'
+                  ? '#DFC48F'
+                  : '#FAF9F7',
           }}
         >
           {brand.brand.announcementText}
         </div>
+
+        {/* Live Dubai Gold Rate Ticker Bar (Jewellery brands only) */}
+        {brand.brand.goldRates && brand.brand.goldRates.length > 0 && (
+          <div
+            className="border-b px-4 py-1.5"
+            style={{
+              borderColor: 'var(--border)',
+              backgroundColor: 'var(--surface-elevated)',
+              color: 'var(--ink)',
+            }}
+          >
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[10px] sm:text-[11px] font-semibold tracking-wide">
+              <span
+                className="inline-flex items-center gap-1.5 uppercase tracking-[0.16em]"
+                style={{ color: 'var(--badge-ink)' }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Live Dubai Gold Rate
+              </span>
+              {brand.brand.goldRates.map((g) => (
+                <span key={g.label} className="inline-flex items-center gap-1">
+                  <span style={{ color: 'var(--ink-muted)' }}>{g.label}:</span>
+                  <strong>{g.rate}</strong>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Main Navigation Row */}
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
@@ -321,7 +359,7 @@ export function MegaHeader({ brand, theme, brandQuery, onOpenIgDemo }: MegaHeade
                       {item.category}
                     </p>
                     <p className="truncate text-xs font-semibold">{item.name}</p>
-                    <p className="mt-0.5 text-xs font-bold">{formatINR(item.price)}</p>
+                    <p className="mt-0.5 text-xs font-bold">{formatPrice(item.price, brand.brand.currency)}</p>
                   </div>
                 </Link>
               ))}
