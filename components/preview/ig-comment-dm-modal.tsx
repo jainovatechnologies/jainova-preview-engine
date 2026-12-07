@@ -7,10 +7,10 @@ import {
   Send,
   Zap,
   CheckCircle2,
-  MessageCircle,
   ShoppingBag,
   Sparkles,
 } from 'lucide-react'
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon'
 import type { BrandConfig } from '@/src/config/types'
 import type { ThemePreset } from '@/src/themes/presets'
 import { useCart } from '@/components/cart-context'
@@ -107,15 +107,15 @@ export function IgCommentDmModal({ brand, theme, isOpen, onClose }: IgCommentDmM
         </div>
 
         {/* Two-Column Interactive Simulation */}
-        <div className="grid gap-6 p-5 sm:p-6 md:grid-cols-2">
+        <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-2">
           {/* Left: Instagram Reel Comment Simulation */}
           <div
-            className={cn('flex flex-col border p-4', theme.classes.cardRadius)}
+            className={cn('flex flex-col border p-5', theme.classes.cardRadius)}
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
           >
-            <div className="flex items-center justify-between text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
               <span className="inline-flex items-center gap-1.5 font-bold">
-                <Instagram className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+                <Instagram className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
                 {config.handle}
               </span>
               <span className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
@@ -288,24 +288,7 @@ export function IgCommentDmModal({ brand, theme, isOpen, onClose }: IgCommentDmM
                   </div>
                 </div>
 
-                <div className="mt-auto space-y-2 pt-4">
-                  <a
-                    href={instantWhatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(
-                      'flex w-full items-center justify-center gap-2 py-3 text-xs font-bold uppercase tracking-wider',
-                      theme.classes.buttonRadius
-                    )}
-                    style={{
-                      backgroundColor: 'var(--accent)',
-                      color: 'var(--accent-ink)',
-                    }}
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    Instant Prepaid WhatsApp Checkout ({selectedSize})
-                  </a>
-
+                <div className="mt-auto space-y-2.5 pt-5">
                   <button
                     type="button"
                     onClick={() => {
@@ -313,7 +296,24 @@ export function IgCommentDmModal({ brand, theme, isOpen, onClose }: IgCommentDmM
                       onClose()
                     }}
                     className={cn(
-                      'flex w-full items-center justify-center gap-2 border py-2.5 text-xs font-bold uppercase tracking-wider',
+                      'flex w-full items-center justify-center gap-2 px-4 py-3 text-[11px] font-bold uppercase tracking-[0.14em]',
+                      theme.classes.buttonRadius
+                    )}
+                    style={{
+                      backgroundColor: 'var(--accent)',
+                      color: 'var(--accent-ink)',
+                    }}
+                  >
+                    <ShoppingBag className="h-4 w-4 shrink-0" />
+                    <span>Open Checkout ({selectedSize})</span>
+                  </button>
+
+                  <a
+                    href={instantWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      'flex w-full items-center justify-center gap-2 border px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em]',
                       theme.classes.buttonRadius
                     )}
                     style={{
@@ -321,9 +321,9 @@ export function IgCommentDmModal({ brand, theme, isOpen, onClose }: IgCommentDmM
                       color: 'var(--ink)',
                     }}
                   >
-                    <ShoppingBag className="h-3.5 w-3.5" />
-                    Add to Bag &amp; Open Checkout Drawer
-                  </button>
+                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
+                    <span>Chat on WhatsApp ({selectedSize})</span>
+                  </a>
                 </div>
               </div>
             )}

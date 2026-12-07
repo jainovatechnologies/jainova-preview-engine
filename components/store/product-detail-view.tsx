@@ -33,7 +33,9 @@ function ProductDetailInner({ brand, product, brandQuery }: ProductDetailViewPro
   const { addItem, toggleWishlist, isWishlisted } = useCart()
 
   const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image]
+  const isSinglePhoto = gallery.length === 1
   const [activeImage, setActiveImage] = useState(gallery[0])
+  const [isDetailZoom, setIsDetailZoom] = useState(false)
   const [selectedSize, setSelectedSize] = useState(product.sizes?.[1] ?? product.sizes?.[0] ?? 'L')
   const [selectedColor, setSelectedColor] = useState(product.colors?.[0] ?? '')
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false)
@@ -51,7 +53,7 @@ function ProductDetailInner({ brand, product, brandQuery }: ProductDetailViewPro
   const related = brand.catalog.items.filter((i) => i.id !== product.id).slice(0, 4)
 
   const handleBuyNow = () => {
-    addItem(product, selectedSize, false)
+    addItem(product, selectedSize, false, selectedColor || undefined)
     router.push(`/checkout${qs}`)
   }
 
@@ -87,29 +89,73 @@ function ProductDetailInner({ brand, product, brandQuery }: ProductDetailViewPro
 
       {/* Main 2-Column PDP Layout */}
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-        {/* Left: Multi-Angle Image Gallery */}
+        {/* Left: Multi-Angle / Fabric-Detail Image Gallery (Never Unrelated Garments) */}
         <div className="lg:col-span-7">
           <div className="grid gap-3 sm:grid-cols-12">
             {/* Thumbnails */}
             <div className="order-2 flex gap-2.5 overflow-x-auto sm:order-1 sm:col-span-2 sm:flex-col">
-              {gallery.map((imgUrl, idx) => (
-                <button
-                  key={`${imgUrl}-${idx}`}
-                  type="button"
-                  onClick={() => setActiveImage(imgUrl)}
-                  className="aspect-[3/4] w-20 sm:w-full shrink-0 overflow-hidden border transition-opacity"
-                  style={{
-                    borderColor: activeImage === imgUrl ? 'var(--ink)' : 'var(--border)',
-                    opacity: activeImage === imgUrl ? 1 : 0.65,
-                  }}
-                >
-                  <img
-                    src={imgUrl}
-                    alt={`${product.name} angle ${idx + 1}`}
-                    className="h-full w-full object-cover"
-                  />
-                </button>
-              ))}
+              {isSinglePhoto ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setIsDetailZoom(false)}
+                    className="relative aspect-[3/4] w-20 sm:w-full shrink-0 overflow-hidden border transition-opacity"
+                    style={{
+                      borderColor: !isDetailZoom ? 'var(--ink)' : 'var(--border)',
+                      opacity: !isDetailZoom ? 1 : 0.65,
+                    }}
+                  >
+                    <img
+                      src={gallery[0]}
+                      alt={`${product.name} full view`}
+                      className="h-full w-full object-cover object-top"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-black/65 py-0.5 text-center text-[8px] font-bold uppercase tracking-wider text-white">
+                      Full
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsDetailZoom(true)}
+                    className="relative aspect-[3/4] w-20 sm:w-full shrink-0 overflow-hidden border transition-opacity"
+                    style={{
+                      borderColor: isDetailZoom ? 'var(--ink)' : 'var(--border)',
+                      opacity: isDetailZoom ? 1 : 0.65,
+                    }}
+                  >
+                    <img
+                      src={gallery[0]}
+                      alt={`${product.name} fabric detail`}
+                      className="h-full w-full scale-150 object-cover object-center"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 bg-black/65 py-0.5 text-center text-[8px] font-bold uppercase tracking-wider text-white">
+                      Detail
+                    </span>
+                  </button>
+                </>
+              ) : (
+                gallery.map((imgUrl, idx) => (
+                  <button
+                    key={`${imgUrl}-${idx}`}
+                    type="button"
+                    onClick={() => {
+                      setActiveImage(imgUrl)
+                      setIsDetailZoom(false)
+                    }}
+                    className="aspect-[3/4] w-20 sm:w-full shrink-0 overflow-hidden border transition-opacity"
+                    style={{
+                      borderColor: activeImage === imgUrl ? 'var(--ink)' : 'var(--border)',
+                      opacity: activeImage === imgUrl ? 1 : 0.65,
+                    }}
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={`${product.name} angle ${idx + 1}`}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </button>
+                ))
+              )}
             </div>
 
             {/* Main Editorial Frame */}
@@ -120,7 +166,9 @@ function ProductDetailInner({ brand, product, brandQuery }: ProductDetailViewPro
               <img
                 src={activeImage}
                 alt={product.name}
-                className="h-full w-full object-cover object-center"
+                className={`h-full w-full object-cover transition-transform duration-500 ${
+                  isDetailZoom ? 'scale-150 object-center' : 'object-top'
+                }`}
               />
             </div>
           </div>
@@ -293,7 +341,7 @@ function ProductDetailInner({ brand, product, brandQuery }: ProductDetailViewPro
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
               <button
                 type="button"
-                onClick={() => addItem(product, selectedSize, true)}
+                onClick={() => addItem(product, selectedSize, true, selectedColor || undefined)}
                 className="flex items-center justify-center gap-2 border py-4 text-xs font-bold uppercase tracking-[0.16em] transition-opacity hover:opacity-85"
                 style={{
                   borderColor: 'var(--ink)',
@@ -483,6 +531,43 @@ function ProductDetailInner({ brand, product, brandQuery }: ProductDetailViewPro
           ))}
         </div>
       </section>
+
+      {/* Sticky Native-App Mobile Bottom Action Bar */}
+      <div
+        className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2.5 border-t px-4 py-3 shadow-2xl backdrop-blur-md lg:hidden"
+        style={{
+          borderColor: 'var(--border-strong)',
+          backgroundColor: 'var(--surface)',
+          color: 'var(--ink)',
+        }}
+      >
+        <div className="min-w-0 pr-1">
+          <p className="text-[10px] font-bold uppercase tracking-wider opacity-65">
+            {selectedSize}{selectedColor ? ` · ${selectedColor.split(' ')[0]}` : ''}
+          </p>
+          <p className="text-sm font-extrabold leading-tight">
+            {formatPrice(product.price, brand.brand.currency)}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => addItem(product, selectedSize, true, selectedColor || undefined)}
+          className="flex-1 border py-3 text-[11px] font-bold uppercase tracking-[0.14em]"
+          style={{ borderColor: 'var(--ink)', color: 'var(--ink)' }}
+        >
+          Add to Bag
+        </button>
+
+        <button
+          type="button"
+          onClick={handleBuyNow}
+          className="flex-1 py-3 text-[11px] font-bold uppercase tracking-[0.14em]"
+          style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
+        >
+          Buy Now
+        </button>
+      </div>
 
       {/* Size Guide Modal */}
       {sizeGuideOpen && (

@@ -10,12 +10,11 @@ import {
   Trash2,
   ArrowRight,
   Truck,
-  MessageCircle,
 } from 'lucide-react'
 import type { BrandConfig } from '@/src/config/types'
 import type { ThemePreset } from '@/src/themes/presets'
 import { useCart } from '@/components/cart-context'
-import { buildWhatsAppUrl, cn, formatPrice } from '@/lib/utils'
+import { cn, formatPrice } from '@/lib/utils'
 
 interface CartDrawerProps {
   brand: BrandConfig
@@ -51,19 +50,6 @@ export function CartDrawer({ brand, theme, brandQuery }: CartDrawerProps) {
     ? `/checkout?brand=${encodeURIComponent(brandQuery)}`
     : '/checkout'
   const shopHref = brandQuery ? `/shop?brand=${encodeURIComponent(brandQuery)}` : '/shop'
-
-  const quickWaMsg = [
-    `Hello ${brand.brand.name} 👋`,
-    `I'd like to confirm my order:`,
-    ...lines.map(
-      (l, i) =>
-        `${i + 1}. ${l.item.name} (${l.size}) x${l.quantity} — ${formatPrice(
-          l.item.price * l.quantity,
-          currency
-        )}`
-    ),
-    `Subtotal: ${formatPrice(subtotal, currency)}`,
-  ].join('\n')
 
   return (
     <div
@@ -196,6 +182,7 @@ export function CartDrawer({ brand, theme, brandQuery }: CartDrawerProps) {
 
                     <p className="mt-1 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
                       Size: <strong style={{ color: 'var(--ink)' }}>{line.size}</strong>
+                      {line.color ? ` · ${line.color}` : ''}
                     </p>
 
                     <div className="mt-auto flex items-center justify-between pt-3">
@@ -258,22 +245,8 @@ export function CartDrawer({ brand, theme, brandQuery }: CartDrawerProps) {
                 color: 'var(--accent-ink)',
               }}
             >
-              Proceed to Checkout <ArrowRight className="h-4 w-4" />
+              Proceed to Secure Checkout <ArrowRight className="h-4 w-4" />
             </Link>
-
-            <a
-              href={buildWhatsAppUrl(brand.brand.whatsappDigits, quickWaMsg)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                'flex w-full items-center justify-center gap-2 border py-2.5 text-[11px] font-bold uppercase tracking-[0.14em] transition-opacity hover:opacity-80',
-                theme.classes.buttonRadius
-              )}
-              style={{ borderColor: 'var(--border-strong)', color: 'var(--ink)' }}
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              Instant WhatsApp Order
-            </a>
           </div>
         )}
       </aside>

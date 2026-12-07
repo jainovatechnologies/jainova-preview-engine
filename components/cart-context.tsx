@@ -7,6 +7,7 @@ export interface CartLine {
   key: string
   item: CatalogItem
   size: string
+  color?: string
   quantity: number
 }
 
@@ -18,7 +19,7 @@ interface CartContextValue {
   subtotal: number
   openCart: () => void
   closeCart: () => void
-  addItem: (item: CatalogItem, size: string, openDrawer?: boolean) => void
+  addItem: (item: CatalogItem, size: string, openDrawer?: boolean, color?: string) => void
   updateQty: (key: string, delta: number) => void
   removeLine: (key: string) => void
   clearCart: () => void
@@ -78,14 +79,15 @@ export function CartProvider({
     }
   }, [wishlistIds, hydrated, wishlistKey])
 
-  const addItem = (item: CatalogItem, size: string, openDrawer = true) => {
-    const key = `${item.id}::${size}`
+  const addItem = (item: CatalogItem, size: string, openDrawer = true, color?: string) => {
+    const resolvedColor = color ?? item.colors?.[0]
+    const key = `${item.id}::${size}::${resolvedColor ?? ''}`
     setLines((prev) => {
       const existing = prev.find((l) => l.key === key)
       if (existing) {
         return prev.map((l) => (l.key === key ? { ...l, quantity: l.quantity + 1 } : l))
       }
-      return [...prev, { key, item, size, quantity: 1 }]
+      return [...prev, { key, item, size, color: resolvedColor, quantity: 1 }]
     })
     if (openDrawer) setIsOpen(true)
   }

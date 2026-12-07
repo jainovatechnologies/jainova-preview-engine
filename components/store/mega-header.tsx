@@ -163,7 +163,7 @@ export function MegaHeader({ brand, theme, brandQuery, onOpenIgDemo }: MegaHeade
               )}
               <div className="min-w-0">
                 <p
-                  className="font-heading truncate text-lg sm:text-xl font-semibold uppercase leading-none tracking-[0.12em]"
+                  className="font-heading whitespace-nowrap text-[15px] sm:text-xl font-bold uppercase leading-none tracking-[0.1em]"
                   style={{ color: 'var(--ink)' }}
                 >
                   {brand.brand.name}
@@ -209,14 +209,14 @@ export function MegaHeader({ brand, theme, brandQuery, onOpenIgDemo }: MegaHeade
               </button>
             )}
 
-            {/* Light / Dark Mode Toggle */}
+            {/* Light / Dark Mode Toggle (Desktop bar; inside mobile drawer on <lg) */}
             <button
               type="button"
               onClick={toggleColorMode}
               aria-label={colorMode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               title={colorMode === 'light' ? 'Switch to Dark Luxury Mode' : 'Switch to Editorial Light Mode'}
               className={cn(
-                'inline-flex h-9 items-center gap-1.5 border px-2.5 text-[11px] font-semibold transition-colors hover:opacity-80',
+                'hidden lg:inline-flex h-9 items-center gap-1.5 border px-2.5 text-[11px] font-semibold transition-colors hover:opacity-80',
                 theme.classes.buttonRadius
               )}
               style={{
@@ -424,6 +424,18 @@ export function MegaHeader({ brand, theme, brandQuery, onOpenIgDemo }: MegaHeade
                 </Link>
               ))}
             </nav>
+
+            <div className="mt-6 border-t pt-4" style={{ borderColor: 'var(--border)' }}>
+              <button
+                type="button"
+                onClick={toggleColorMode}
+                className="flex w-full items-center justify-between border px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider"
+                style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--surface)' }}
+              >
+                <span>{colorMode === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}</span>
+                {colorMode === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+              </button>
+            </div>
 
             <div className="mt-auto border-t pt-4 text-xs" style={{ borderColor: 'var(--border)', color: 'var(--ink-muted)' }}>
               <p className="font-semibold" style={{ color: 'var(--ink)' }}>{brand.brand.landmark}</p>

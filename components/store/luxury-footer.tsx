@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { MapPin, Clock, MessageCircle, ArrowUpRight, Check, ShieldCheck } from 'lucide-react'
+import { MapPin, Clock, ArrowUpRight, Check, ShieldCheck } from 'lucide-react'
+import { WhatsAppIcon } from '@/components/ui/whatsapp-icon'
 import type { BrandConfig } from '@/src/config/types'
 import type { ThemePreset } from '@/src/themes/presets'
 import { buildWhatsAppUrl, cn } from '@/lib/utils'
@@ -145,7 +146,7 @@ export function LuxuryFooter({ brand, theme, brandQuery }: LuxuryFooterProps) {
                 className="inline-flex items-center gap-2 font-semibold hover:underline"
                 style={{ color: 'var(--ink)' }}
               >
-                <MessageCircle className="h-4 w-4" />
+                <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                 WhatsApp: {brand.brand.whatsappDisplay}
               </a>
             </div>
@@ -157,7 +158,7 @@ export function LuxuryFooter({ brand, theme, brandQuery }: LuxuryFooterProps) {
               Private Drop Alerts
             </p>
             <p className="mt-3 text-xs leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-              Get early WhatsApp / email access before new limited drops sell out at{' '}
+              Get early WhatsApp / email access before new limited drops sell out in{' '}
               {brand.brand.city}.
             </p>
 

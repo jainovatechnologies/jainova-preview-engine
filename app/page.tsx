@@ -2,6 +2,7 @@ import { headers } from 'next/headers'
 import { resolveBrand } from '@/src/config/brand.config'
 import { HomeView } from '@/components/store/home-view'
 import { NyrahHomeView } from '@/src/brands/nyrah-gold/nyrah-home-view'
+import { VideshiVastraHomeView } from '@/src/brands/videshi-vastra/vv-home-view'
 
 export const dynamic = 'force-dynamic'
 
@@ -24,6 +25,10 @@ export default async function HomePage({ searchParams }: PageProps) {
 
   if (brand.slug === 'nyrah-gold') {
     return <NyrahHomeView brand={brand} brandQuery={params.brand ?? null} />
+  }
+
+  if (brand.slug === 'videshi-vastra') {
+    return <VideshiVastraHomeView brand={brand} brandQuery={params.brand ?? null} />
   }
 
   return <HomeView brand={brand} brandQuery={params.brand ?? null} />
