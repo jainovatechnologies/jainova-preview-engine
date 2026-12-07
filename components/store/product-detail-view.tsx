@@ -343,66 +343,88 @@ function ProductDetailInner({ brand, product, brandQuery }: ProductDetailViewPro
               </a>
             )}
 
-            {/* Pan-India Delivery Estimator */}
+            {/* Delivery Estimator (UAE Insured Delivery for Jewellery, Pincode for India) */}
             <div
               className="mt-6 border p-4"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
             >
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
-                <Truck className="h-4 w-4" />
-                Pan-India Express Delivery Estimator
-              </p>
-              <form onSubmit={handleCheckPincode} className="mt-3 flex gap-2">
-                <input
-                  type="text"
-                  maxLength={6}
-                  value={pincode}
-                  onChange={(e) => setPincode(e.target.value)}
-                  placeholder="Enter 6-digit pincode (e.g. 302017)"
-                  className="w-full border px-3 py-2 text-xs outline-none"
-                  style={{
-                    borderColor: 'var(--border-strong)',
-                    backgroundColor: 'var(--bg)',
-                    color: 'var(--ink)',
-                  }}
-                />
-                <button
-                  type="submit"
-                  className="shrink-0 border px-4 py-2 text-[11px] font-bold uppercase tracking-wider"
-                  style={{ borderColor: 'var(--ink)', color: 'var(--ink)' }}
-                >
-                  Check
-                </button>
-              </form>
-              {deliveryResult && (
-                <p className="mt-2.5 flex items-start gap-1.5 text-xs" style={{ color: 'var(--badge-ink)' }}>
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                  <span>{deliveryResult}</span>
-                </p>
+              {brand.mode === 'jewellery' ? (
+                <>
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
+                    <Truck className="h-4 w-4" />
+                    Next-Day Insured UAE Delivery
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
+                    Insured doorstep delivery across Dubai, Abu Dhabi, Sharjah, Ajman &amp; all 7
+                    Emirates, or collect in person at {brand.brand.landmark}.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
+                    <Truck className="h-4 w-4" />
+                    Pan-India Express Delivery Estimator
+                  </p>
+                  <form onSubmit={handleCheckPincode} className="mt-3 flex gap-2">
+                    <input
+                      type="text"
+                      maxLength={6}
+                      value={pincode}
+                      onChange={(e) => setPincode(e.target.value)}
+                      placeholder="Enter 6-digit pincode (e.g. 302017)"
+                      className="w-full border px-3 py-2 text-xs outline-none"
+                      style={{
+                        borderColor: 'var(--border-strong)',
+                        backgroundColor: 'var(--bg)',
+                        color: 'var(--ink)',
+                      }}
+                    />
+                    <button
+                      type="submit"
+                      className="shrink-0 border px-4 py-2 text-[11px] font-bold uppercase tracking-wider"
+                      style={{ borderColor: 'var(--ink)', color: 'var(--ink)' }}
+                    >
+                      Check
+                    </button>
+                  </form>
+                  {deliveryResult && (
+                    <p className="mt-2.5 flex items-start gap-1.5 text-xs" style={{ color: 'var(--badge-ink)' }}>
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      <span>{deliveryResult}</span>
+                    </p>
+                  )}
+                </>
               )}
             </div>
 
-            {/* Fabric / Fit / Delivery Accordions */}
+            {/* Specs / Sizing / Delivery Accordions */}
             <div className="mt-6 divide-y border-y" style={{ borderColor: 'var(--border)' }}>
               {[
                 {
                   id: 'fabric' as const,
-                  title: 'Fabric & Craftsmanship',
+                  title:
+                    brand.mode === 'jewellery'
+                      ? 'Gold Purity & Certification'
+                      : 'Fabric & Craftsmanship',
                   content:
                     product.fabric ??
-                    'Imported heavyweight luxury fabric inspected at our Jaipur flagship before dispatch.',
+                    'Verified authentic craftsmanship inspected at our flagship showroom before dispatch.',
                 },
                 {
                   id: 'fit' as const,
-                  title: 'Fit & Silhouette',
+                  title:
+                    brand.mode === 'jewellery' ? 'Sizing & Comfort' : 'Fit & Silhouette',
                   content:
                     product.fit ??
-                    'Modern Korean boxy-tailored silhouette available across M, L, XL, and XXL.',
+                    'Precision tailored sizing with in-store adjustments available.',
                 },
                 {
                   id: 'delivery' as const,
-                  title: 'Care & Prepaid Shipping Policy',
-                  content: `${product.care ?? 'Dry clean recommended.'} · ${brand.brand.paymentNote}`,
+                  title:
+                    brand.mode === 'jewellery'
+                      ? 'Care & Insured UAE Delivery'
+                      : 'Care & Prepaid Shipping Policy',
+                  content: `${product.care ?? 'Store in protective pouch.'} · ${brand.brand.paymentNote}`,
                 },
               ].map((acc) => {
                 const isOpen = openAccordion === acc.id

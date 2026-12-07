@@ -157,7 +157,7 @@ export function LuxuryFooter({ brand, theme, brandQuery }: LuxuryFooterProps) {
               Private Drop Alerts
             </p>
             <p className="mt-3 text-xs leading-relaxed" style={{ color: 'var(--ink-muted)' }}>
-              Get early WhatsApp / email access before new Korean &amp; imported lots sell out at{' '}
+              Get early WhatsApp / email access before new limited drops sell out at{' '}
               {brand.brand.city}.
             </p>
 
