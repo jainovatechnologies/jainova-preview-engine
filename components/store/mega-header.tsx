@@ -106,13 +106,13 @@ export function MegaHeader({ brand, theme, brandQuery, onOpenIgDemo }: MegaHeade
                 <img
                   src={brand.brand.logo}
                   alt={`${brand.brand.name} logo`}
-                  className="h-9 w-9 shrink-0 rounded-xs border object-cover"
+                  className="h-10 w-10 shrink-0 rounded-sm border object-cover shadow-2xs"
                   style={{ borderColor: 'var(--border-strong)' }}
                 />
               ) : (
                 <span
                   className={cn(
-                    'hidden sm:flex h-9 w-9 shrink-0 items-center justify-center border text-xs font-extrabold tracking-[0.18em]',
+                    'hidden sm:flex h-10 w-10 shrink-0 items-center justify-center border text-xs font-extrabold tracking-[0.18em]',
                     theme.classes.buttonRadius
                   )}
                   style={{
@@ -125,13 +125,13 @@ export function MegaHeader({ brand, theme, brandQuery, onOpenIgDemo }: MegaHeade
               )}
               <div className="min-w-0">
                 <p
-                  className="font-heading truncate text-base sm:text-lg font-bold uppercase leading-none tracking-[0.06em]"
+                  className="font-heading truncate text-lg sm:text-xl font-semibold uppercase leading-none tracking-[0.12em]"
                   style={{ color: 'var(--ink)' }}
                 >
                   {brand.brand.name}
                 </p>
                 <p
-                  className="mt-1 hidden sm:block truncate text-[9px] font-semibold uppercase tracking-[0.16em]"
+                  className="mt-1 hidden sm:block truncate text-[10px] font-medium uppercase tracking-[0.18em]"
                   style={{ color: 'var(--ink-muted)' }}
                 >
                   {brand.brand.landmark}

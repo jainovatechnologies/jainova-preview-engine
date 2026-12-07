@@ -4,7 +4,7 @@ import {
   DM_Sans,
   Instrument_Serif,
   Inter,
-  Playfair_Display,
+  Jost,
   Plus_Jakarta_Sans,
 } from 'next/font/google'
 import './globals.css'
@@ -24,11 +24,10 @@ const inter = Inter({
   display: 'swap',
 })
 
-const playfair = Playfair_Display({
+const jost = Jost({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-playfair',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jost',
   display: 'swap',
 })
 
@@ -77,7 +76,7 @@ export default function RootLayout({
   const fontVars = [
     jakarta.variable,
     inter.variable,
-    playfair.variable,
+    jost.variable,
     instrumentSerif.variable,
     dmSans.variable,
   ].join(' ')

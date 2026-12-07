@@ -96,7 +96,7 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       '--border-strong': '#D5C3A8',
       '--badge-bg': 'rgba(184, 134, 59, 0.12)',
       '--badge-ink': '#7A1F2B',
-      '--font-heading': 'var(--font-playfair), Georgia, serif',
+      '--font-heading': 'var(--font-jost), system-ui, sans-serif',
       '--font-sans': 'var(--font-jakarta), system-ui, sans-serif',
     },
     dark: {
@@ -112,7 +112,7 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       '--border-strong': '#4E3438',
       '--badge-bg': 'rgba(217, 178, 107, 0.14)',
       '--badge-ink': '#E9C682',
-      '--font-heading': 'var(--font-playfair), Georgia, serif',
+      '--font-heading': 'var(--font-jost), system-ui, sans-serif',
       '--font-sans': 'var(--font-jakarta), system-ui, sans-serif',
     },
     classes: {

@@ -14,7 +14,7 @@ export const modaDonnaBrand: BrandConfig = {
   mode: 'ecommerce',
   defaultColorMode: 'light',
   brand: {
-    name: 'MODA DONNA JAIPUR',
+    name: 'MODA DONNA',
     monogram: 'MD',
     logo: '/images/moda-donna/logo.jpg',
     tagline: 'Jaipuri Kurtis, Ethnic Suits, Co-ord Sets & Inclusive Plus-Size Wear',
@@ -22,7 +22,7 @@ export const modaDonnaBrand: BrandConfig = {
     announcementText:
       '4.9★ RATED IN JAIPUR (876+ REVIEWS) · INCLUSIVE SIZES S TO 4XL · FREE PAN-INDIA SHIPPING ABOVE ₹1,499 · UPI & WHATSAPP-VERIFIED COD',
     address: 'D133, Jan Path, Saket Nagar, Shyam Nagar, Jaipur, Rajasthan 302019',
-    landmark: 'D133, Jan Path · Shyam Nagar',
+    landmark: 'Shyam Nagar · Jaipur',
     city: 'Jaipur',
     hours: 'Open Daily · 10:30 AM – 8:30 PM',
     whatsappDigits: '919784178781',
