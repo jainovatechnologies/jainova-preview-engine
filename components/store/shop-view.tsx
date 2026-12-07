@@ -21,6 +21,16 @@ function ShopCatalogInner({ brand, brandQuery, initialCategory }: ShopViewProps)
     return ['All', ...unique]
   }, [brand.catalog.items])
 
+  const availableSizes = useMemo(() => {
+    const ordered = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '5XL']
+    const found = new Set<string>()
+    for (const item of brand.catalog.items) {
+      item.sizes?.forEach((s) => found.add(s))
+    }
+    const sorted = ordered.filter((s) => found.has(s))
+    return ['ALL', ...(sorted.length > 0 ? sorted : ['M', 'L', 'XL', 'XXL'])]
+  }, [brand.catalog.items])
+
   const [activeCategory, setActiveCategory] = useState(
     initialCategory && categories.includes(initialCategory) ? initialCategory : 'All'
   )
@@ -103,7 +113,7 @@ function ShopCatalogInner({ brand, brandQuery, initialCategory }: ShopViewProps)
             <span className="text-[10px] font-bold uppercase tracking-wider opacity-60 mr-1">
               Size:
             </span>
-            {['ALL', 'M', 'L', 'XL', 'XXL'].map((sz) => (
+            {availableSizes.map((sz) => (
               <button
                 key={sz}
                 type="button"
@@ -197,13 +207,13 @@ function ShopCatalogInner({ brand, brandQuery, initialCategory }: ShopViewProps)
                 </div>
 
                 {item.sizes && (
-                  <div className="mt-3 grid grid-cols-4 gap-1">
+                  <div className="mt-3 flex flex-wrap gap-1">
                     {item.sizes.map((sz) => (
                       <button
                         key={sz}
                         type="button"
                         onClick={() => setCardSizes((p) => ({ ...p, [item.id]: sz }))}
-                        className="border py-1 text-[10px] font-bold"
+                        className="min-w-[34px] flex-1 border py-1 text-[10px] font-bold"
                         style={{
                           borderColor: activeSize === sz ? 'var(--ink)' : 'var(--border-strong)',
                           backgroundColor: activeSize === sz ? 'var(--accent)' : 'transparent',

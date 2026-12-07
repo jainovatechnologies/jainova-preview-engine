@@ -123,6 +123,9 @@ export interface BrandConfig {
     upiLabel?: string
     paymentNote: string
     freeShippingThreshold?: number
+    codEnabled?: boolean
+    codNote?: string
+    ratingBadge?: string
   }
   hero: {
     eyebrow: string

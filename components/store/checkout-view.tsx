@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   Smartphone,
   CreditCard,
+  Banknote,
   Copy,
   Check,
   MessageCircle,
@@ -25,7 +26,7 @@ interface CheckoutViewProps {
 
 function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
   const { lines, subtotal, totalCount } = useCart()
-  const [paymentMethod, setPaymentMethod] = useState<'upi' | 'card'>('upi')
+  const [paymentMethod, setPaymentMethod] = useState<'upi' | 'card' | 'cod'>('upi')
   const [fullName, setFullName] = useState('')
   const [phone, setPhone] = useState('')
   const [address, setAddress] = useState('')
@@ -49,7 +50,7 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
 
   const whatsappMessage = [
     `Hello ${brand.brand.name} 👋`,
-    `NEW PREPAID ORDER CONFIRMATION`,
+    `NEW ${paymentMethod === 'cod' ? 'COD (WHATSAPP VERIFIED)' : 'PREPAID'} ORDER CONFIRMATION`,
     `────────────────────`,
     orderItemsSummary,
     `────────────────────`,
@@ -57,7 +58,11 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
     `Express Insured Shipping: ${shippingFee === 0 ? 'FREE' : formatINR(shippingFee)}`,
     `Total Payable: ${formatINR(grandTotal)}`,
     `Payment Mode: ${
-      paymentMethod === 'upi' ? 'Prepaid UPI (GPay / PhonePe / Paytm)' : 'Prepaid Card Link'
+      paymentMethod === 'upi'
+        ? 'Prepaid UPI (GPay / PhonePe / Paytm)'
+        : paymentMethod === 'card'
+          ? 'Prepaid Card Link'
+          : 'Cash on Delivery (Confirmed via WhatsApp)'
     }`,
     '',
     `Shipping Details:`,
@@ -224,12 +229,14 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
               className="border p-6 sm:p-8"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
             >
-              <h2 className="font-heading text-2xl">2. Prepaid Payment Method</h2>
+              <h2 className="font-heading text-2xl">
+                2. {brand.brand.codEnabled ? 'Payment Method (Prepaid or Verified COD)' : 'Prepaid Payment Method'}
+              </h2>
               <p className="mt-1 text-xs" style={{ color: 'var(--ink-muted)' }}>
                 {brand.brand.policyLine}
               </p>
 
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className={`mt-5 grid gap-3 ${brand.brand.codEnabled ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
                 <button
                   type="button"
                   onClick={() => setPaymentMethod('upi')}
@@ -244,7 +251,7 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
                   <div>
                     <p className="text-xs font-bold uppercase tracking-wider">UPI Instant</p>
                     <p className="mt-0.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                      GPay, PhonePe, Paytm, Cred
+                      GPay, PhonePe, Paytm
                     </p>
                   </div>
                 </button>
@@ -261,13 +268,51 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
                 >
                   <CreditCard className="h-5 w-5 shrink-0" />
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-wider">Credit / Debit Card</p>
+                    <p className="text-xs font-bold uppercase tracking-wider">Card Prepaid</p>
                     <p className="mt-0.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                      Instant Razorpay / WhatsApp Pay link
+                      Credit / Debit Card link
                     </p>
                   </div>
                 </button>
+
+                {brand.brand.codEnabled && (
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod('cod')}
+                    className="flex items-center gap-3 border p-4 text-left transition-colors"
+                    style={{
+                      borderColor: paymentMethod === 'cod' ? 'var(--ink)' : 'var(--border-strong)',
+                      backgroundColor:
+                        paymentMethod === 'cod' ? 'var(--surface-elevated)' : 'transparent',
+                    }}
+                  >
+                    <Banknote className="h-5 w-5 shrink-0" />
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-wider">COD Verified</p>
+                      <p className="mt-0.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                        1-Tap WhatsApp Confirm
+                      </p>
+                    </div>
+                  </button>
+                )}
               </div>
+
+              {paymentMethod === 'cod' && brand.brand.codEnabled && (
+                <div
+                  className="mt-4 flex items-start gap-2 border px-4 py-3 text-xs"
+                  style={{
+                    borderColor: 'var(--border-strong)',
+                    backgroundColor: 'var(--badge-bg)',
+                    color: 'var(--badge-ink)',
+                  }}
+                >
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>
+                    {brand.brand.codNote ??
+                      'Cash on Delivery orders are confirmed instantly via WhatsApp before dispatch — protecting against fake COD orders.'}
+                  </span>
+                </div>
+              )}
 
               {paymentMethod === 'upi' && brand.brand.upiLabel && (
                 <div
@@ -352,7 +397,9 @@ function CheckoutInner({ brand, brandQuery }: CheckoutViewProps) {
                 }}
               >
                 <MessageCircle className="h-4 w-4" />
-                Confirm Prepaid Order on WhatsApp
+                {paymentMethod === 'cod'
+                  ? 'Verify & Confirm COD Order on WhatsApp'
+                  : 'Confirm Prepaid Order on WhatsApp'}
               </a>
 
               <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px]" style={{ color: 'var(--ink-muted)' }}>

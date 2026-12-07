@@ -215,7 +215,9 @@ export function Lookbook3DCarousel({
                             className="flex w-full items-center justify-center gap-1.5 border border-white/35 bg-black/45 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-xs hover:bg-black/65"
                           >
                             <Play className="h-3 w-3 fill-current" />
-                            Watch Reel on Instagram
+                            {slide.reelUrl.includes('youtube.com')
+                              ? 'Watch Boutique Video'
+                              : 'Watch Reel on Instagram'}
                           </a>
                         )}
                       </div>

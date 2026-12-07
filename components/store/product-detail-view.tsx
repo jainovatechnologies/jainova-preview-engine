@@ -213,13 +213,13 @@ function ProductDetailInner({ brand, product, brandQuery }: ProductDetailViewPro
                   </button>
                 </div>
 
-                <div className="mt-2.5 grid grid-cols-4 gap-2">
+                <div className="mt-2.5 flex flex-wrap gap-2">
                   {product.sizes.map((sz) => (
                     <button
                       key={sz}
                       type="button"
                       onClick={() => setSelectedSize(sz)}
-                      className="border py-3 text-xs font-bold transition-colors"
+                      className="min-w-[54px] flex-1 border py-3 text-xs font-bold transition-colors"
                       style={{
                         borderColor: selectedSize === sz ? 'var(--ink)' : 'var(--border-strong)',
                         backgroundColor: selectedSize === sz ? 'var(--accent)' : 'var(--surface)',
@@ -259,7 +259,7 @@ function ProductDetailInner({ brand, product, brandQuery }: ProductDetailViewPro
                 }}
               >
                 <Zap className="h-4 w-4" />
-                Buy Now (Prepaid)
+                {brand.brand.codEnabled ? 'Buy Now (UPI / COD)' : 'Buy Now (Prepaid)'}
               </button>
             </div>
 
@@ -417,12 +417,23 @@ function ProductDetailInner({ brand, product, brandQuery }: ProductDetailViewPro
                 </tr>
               </thead>
               <tbody className="divide-y" style={{ borderColor: 'var(--border)' }}>
-                {[
-                  ['M', '40 – 42', '18.5', '26.5'],
-                  ['L', '42 – 44', '19.5', '27.5'],
-                  ['XL', '44 – 46', '20.5', '28.5'],
-                  ['XXL', '46 – 48', '21.5', '29.5'],
-                ].map((row) => (
+                {(product.sizes?.includes('3XL')
+                  ? [
+                      ['S', '36', '14.5', '44'],
+                      ['M', '38', '15.0', '45'],
+                      ['L', '40', '15.5', '45'],
+                      ['XL', '42', '16.0', '46'],
+                      ['XXL', '44', '16.5', '46'],
+                      ['3XL', '46', '17.0', '47'],
+                      ['4XL', '48', '17.5', '47'],
+                    ]
+                  : [
+                      ['M', '40 – 42', '18.5', '26.5'],
+                      ['L', '42 – 44', '19.5', '27.5'],
+                      ['XL', '44 – 46', '20.5', '28.5'],
+                      ['XXL', '46 – 48', '21.5', '29.5'],
+                    ]
+                ).map((row) => (
                   <tr key={row[0]}>
                     <td className="py-2.5 font-bold">{row[0]}</td>
                     <td className="py-2.5">{row[1]}</td>

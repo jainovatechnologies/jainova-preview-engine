@@ -166,7 +166,7 @@ export function FeaturedArrivals({
                   {!isClinic && item.sizes && item.sizes.length > 0 && (
                     <div className="absolute inset-x-2.5 bottom-2.5 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 hidden sm:block">
                       <div className="bg-white/95 p-2 text-[#111111] shadow-lg backdrop-blur-xs">
-                        <div className="grid grid-cols-4 gap-1">
+                        <div className="flex flex-wrap gap-1">
                           {item.sizes.map((sz) => (
                             <button
                               key={sz}
@@ -174,7 +174,7 @@ export function FeaturedArrivals({
                               onClick={() =>
                                 setSelectedSizes((prev) => ({ ...prev, [item.id]: sz }))
                               }
-                              className={`py-1 text-[10px] font-bold transition-colors ${
+                              className={`min-w-[32px] flex-1 py-1 text-[10px] font-bold transition-colors ${
                                 activeSize === sz
                                   ? 'bg-[#111111] text-white'
                                   : 'bg-[#F3F1EC] text-[#111111] hover:bg-[#E4E0D8]'
@@ -269,7 +269,7 @@ export function FeaturedArrivals({
                   ) : (
                     <div className="mt-3 sm:hidden space-y-1.5">
                       {item.sizes && (
-                        <div className="grid grid-cols-4 gap-1">
+                        <div className="flex flex-wrap gap-1">
                           {item.sizes.map((sz) => (
                             <button
                               key={sz}
@@ -277,7 +277,7 @@ export function FeaturedArrivals({
                               onClick={() =>
                                 setSelectedSizes((prev) => ({ ...prev, [item.id]: sz }))
                               }
-                              className="border py-1 text-[10px] font-bold"
+                              className="min-w-[34px] flex-1 border py-1 text-[10px] font-bold"
                               style={{
                                 borderColor:
                                   activeSize === sz ? 'var(--ink)' : 'var(--border-strong)',
