@@ -79,11 +79,12 @@ export const nyrahGoldBrand: BrandConfig = {
     headline: 'Lightweight Luxury.',
     headlineHighlight: 'Pure Dubai Gold.',
     subheadline:
-      'Discover feather-light 18K Saudi gold necklaces, dainty 0.40g+ rings, clover charm bracelets, and 22K bridal craftsmanship—handpicked at Shop No. 62, Al Attar Shopping Mall, Dubai.',
-    image: '/images/nyrah-gold/gold-bangles-display.jpg',
-    imageAlt: 'Nyrah Gold and Diamonds luxury gold bangles display at Al Karama showroom',
-    primaryCta: 'Explore Collections',
-    secondaryCta: 'View Showroom Reels',
+      'Discover feather-light 18K Saudi gold necklaces, dainty 0.48g rings, clover charm bracelets, and 22K bridal craftsmanship — Shop No. 62, Al Attar Shopping Mall, Dubai.',
+    image:
+      'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1800&q=90',
+    imageAlt: 'Nyrah Gold and Diamonds 18K and 22K Dubai fine jewellery editorial',
+    primaryCta: 'Explore The Vault',
+    secondaryCta: 'WhatsApp Concierge',
     stats: [
       { value: '5.0 ★', label: '185 Verified Google Reviews' },
       { value: '0% MC', label: 'Selected 18K–24K Collections' },
@@ -97,16 +98,18 @@ export const nyrahGoldBrand: BrandConfig = {
       subtitle: 'Dainty Saudi gold pendants starting at AED 475',
       categoryFilter: 'Necklaces',
       itemCountLabel: '36 Pieces',
-      image: '/images/nyrah-gold/pendant-necklaces.jpg',
+      image:
+        'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=90',
       featured: true,
     },
     {
       id: 'ng-cat-rings',
       title: 'Ultra-Light 18K Rings',
-      subtitle: 'Feather-light stackable bands from 0.40g',
+      subtitle: 'Feather-light stackable bands from 0.48g',
       categoryFilter: 'Rings',
       itemCountLabel: '28 Pieces',
-      image: '/images/nyrah-gold/dainty-rings-tray.jpg',
+      image:
+        'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=90',
     },
     {
       id: 'ng-cat-bracelets',
@@ -114,7 +117,8 @@ export const nyrahGoldBrand: BrandConfig = {
       subtitle: 'Clover, heart & butterfly daily luxury links',
       categoryFilter: 'Bracelets',
       itemCountLabel: '30 Pieces',
-      image: '/images/nyrah-gold/charm-bracelets-roll.jpg',
+      image:
+        'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=90',
     },
     {
       id: 'ng-cat-bangles',
@@ -122,7 +126,8 @@ export const nyrahGoldBrand: BrandConfig = {
       subtitle: 'Sculpted 18K & 22K cuffs for effortless stacking',
       categoryFilter: 'Bangles',
       itemCountLabel: '22 Pieces',
-      image: '/images/nyrah-gold/gold-bangles-display.jpg',
+      image:
+        'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=90',
     },
     {
       id: 'ng-cat-bridal',
@@ -130,7 +135,8 @@ export const nyrahGoldBrand: BrandConfig = {
       subtitle: 'Timeless heirloom necklaces & wedding suites',
       categoryFilter: '22K Bridal',
       itemCountLabel: '16 Suites',
-      image: '/images/nyrah-gold/bridal-wall-showcase.jpg',
+      image:
+        'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1400&q=90',
     },
   ],
   catalog: {
@@ -156,11 +162,12 @@ export const nyrahGoldBrand: BrandConfig = {
         care: 'Store in your Nyrah velvet pouch · Wipe gently with dry microfiber cloth',
         description:
           'Our signature everyday 18K Saudi gold necklace featured on @nyrahgold—delicate sparkle built for daily wear and effortless gifting.',
-        image: '/images/nyrah-gold/pendant-necklaces.jpg',
+        image:
+          'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=90',
         gallery: [
-          '/images/nyrah-gold/pendant-necklaces.jpg',
-          '/images/nyrah-gold/dainty-rings-tray.jpg',
-          '/images/nyrah-gold/showroom-counter.jpg',
+          'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=90',
+          'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=90',
+          'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1200&q=90',
         ],
       },
       {
@@ -180,10 +187,11 @@ export const nyrahGoldBrand: BrandConfig = {
         care: 'Avoid direct perfume spray · Clean with mild warm water & soft brush',
         description:
           'Refined 18K Saudi gold statement pendant necklace—lightweight feel with luminous evening brilliance, eligible for 0% making charges.',
-        image: '/images/nyrah-gold/pendant-necklaces.jpg',
+        image:
+          'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1200&q=90',
         gallery: [
-          '/images/nyrah-gold/pendant-necklaces.jpg',
-          '/images/nyrah-gold/bridal-wall-showcase.jpg',
+          'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1200&q=90',
+          'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=90',
         ],
       },
       {
@@ -203,10 +211,11 @@ export const nyrahGoldBrand: BrandConfig = {
         care: 'Remove before heavy gym or abrasive cleaning',
         description:
           'One of Nyrah’s most-loved entry-luxury rings—ultra-light 0.48g 18K gold designed to wear solo or stacked in pairs.',
-        image: '/images/nyrah-gold/dainty-rings-tray.jpg',
+        image:
+          'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=90',
         gallery: [
-          '/images/nyrah-gold/dainty-rings-tray.jpg',
-          '/images/nyrah-gold/charm-bracelets-roll.jpg',
+          'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=90',
+          'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=1200&q=90',
         ],
       },
       {
@@ -226,10 +235,11 @@ export const nyrahGoldBrand: BrandConfig = {
         care: 'Keep clasped in Nyrah velvet roll when not worn',
         description:
           'Dainty luxury on the wrist—handpicked clover and heart motifs suspended on a luminous 18K Saudi gold chain.',
-        image: '/images/nyrah-gold/charm-bracelets-roll.jpg',
+        image:
+          'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=90',
         gallery: [
-          '/images/nyrah-gold/charm-bracelets-roll.jpg',
-          '/images/nyrah-gold/unique-charms-board.jpg',
+          'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=90',
+          'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=90',
         ],
       },
       {
@@ -249,10 +259,11 @@ export const nyrahGoldBrand: BrandConfig = {
         care: 'Polish gently with soft jewellery cloth',
         description:
           'Curated from our signature "Unique Charms" board at Al Attar Mall—playful, feminine 18K gold detailing that layers effortlessly with watches.',
-        image: '/images/nyrah-gold/unique-charms-board.jpg',
+        image:
+          'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=1200&q=90',
         gallery: [
-          '/images/nyrah-gold/unique-charms-board.jpg',
-          '/images/nyrah-gold/perfume-gift-bracelet.jpg',
+          'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=1200&q=90',
+          'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=90',
         ],
       },
       {
@@ -272,10 +283,11 @@ export const nyrahGoldBrand: BrandConfig = {
         care: 'Store individually in velvet bangle stand',
         description:
           'Architectural mirror-finished 18K gold bangle displayed under our Al Karama marble wall—substantial wrist presence with lightweight engineering.',
-        image: '/images/nyrah-gold/gold-bangles-display.jpg',
+        image:
+          'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=90',
         gallery: [
-          '/images/nyrah-gold/gold-bangles-display.jpg',
-          '/images/nyrah-gold/showroom-counter.jpg',
+          'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=90',
+          'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=90',
         ],
       },
       {
@@ -295,10 +307,11 @@ export const nyrahGoldBrand: BrandConfig = {
         care: 'Professional ultrasonic clean complimentary at Nyrah Al Karama',
         description:
           'Understated diamond radiance crafted for daily elegance—comes with official diamond authenticity certificate and Nyrah keepsake box.',
-        image: '/images/nyrah-gold/perfume-gift-bracelet.jpg',
+        image:
+          'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=90',
         gallery: [
-          '/images/nyrah-gold/perfume-gift-bracelet.jpg',
-          '/images/nyrah-gold/dainty-rings-tray.jpg',
+          'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=90',
+          'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=90',
         ],
       },
       {
@@ -318,10 +331,11 @@ export const nyrahGoldBrand: BrandConfig = {
         care: 'Store flat in Nyrah velvet bridal case',
         description:
           'Heirloom 22K Dubai gold bridal suite crafted for weddings and milestone gifting—eligible for old-gold exchange and Tabby Pay-in-4.',
-        image: '/images/nyrah-gold/bridal-wall-showcase.jpg',
+        image:
+          'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1400&q=90',
         gallery: [
-          '/images/nyrah-gold/bridal-wall-showcase.jpg',
-          '/images/nyrah-gold/showroom-exterior.jpg',
+          'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1400&q=90',
+          'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=90',
         ],
       },
     ],

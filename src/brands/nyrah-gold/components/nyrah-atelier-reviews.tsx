@@ -61,8 +61,8 @@ export function NyrahAtelierReviews({ brand }: NyrahAtelierReviewsProps) {
             <div className="col-span-5 space-y-4">
               <div className="aspect-[3/4] overflow-hidden border border-[#C8A45D]/50">
                 <img
-                  src="/images/nyrah-gold/perfume-gift-bracelet.jpg"
-                  alt="Complimentary NYRAH 25ml Eau de Parfum gift"
+                  src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1000&q=90"
+                  alt="Nyrah Gold 22K and 18K Dubai craftsmanship"
                   className="h-full w-full object-cover"
                 />
               </div>

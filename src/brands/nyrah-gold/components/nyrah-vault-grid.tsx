@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ShoppingBag, Sparkles, MessageCircle, ArrowUpRight } from 'lucide-react'
+import { ShoppingBag, Sparkles, MessageCircle } from 'lucide-react'
 import type { BrandConfig, CatalogItem } from '@/src/config/types'
 import { useCart } from '@/components/cart-context'
 import { buildWhatsAppUrl, formatPrice, formatTabbyInstallment } from '@/lib/utils'
@@ -23,7 +23,7 @@ const TABS: { id: VaultTab; label: string }[] = [
   { id: '22k', label: '22K Bridal' },
 ]
 
-function TiltJewelleryCard({
+function PlinthCard({
   item,
   qs,
   onAdd,
@@ -32,94 +32,55 @@ function TiltJewelleryCard({
   qs: string
   onAdd: () => void
 }) {
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
-
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const px = (e.clientX - rect.left) / rect.width - 0.5
-    const py = (e.clientY - rect.top) / rect.height - 0.5
-    setTilt({ rx: -py * 8, ry: px * 8 })
-  }
-
   return (
-    <motion.div
+    <motion.article
       layout
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
+      exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.35 }}
-      onMouseMove={onMove}
-      onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-      style={{
-        transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-        transition: 'transform 160ms ease-out',
-        borderColor: 'var(--border)',
-        backgroundColor: 'var(--surface)',
-      }}
-      className="group flex flex-col border hover:border-[#C8A45D] hover:shadow-xl"
+      className="group flex flex-col"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#F2EFE9]">
+      {/* Pure Macro Plinth — Zero Stickers Over Photo */}
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#EFECE5]">
         <Link href={`/product/${item.slug}${qs}`} className="block h-full w-full">
           <img
             src={item.image}
             alt={item.name}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
           />
         </Link>
 
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1">
-          {item.karat && (
-            <span className="bg-[#0D5C63] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white">
-              {item.karat} {item.weightGrams ? `· ${item.weightGrams}` : ''}
-            </span>
-          )}
-          {item.badge && (
-            <span className="bg-[#FAF9F6]/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#8A6925]">
-              {item.badge}
-            </span>
-          )}
-        </div>
+        <button
+          type="button"
+          onClick={onAdd}
+          className="absolute inset-x-3 bottom-3 flex translate-y-2 items-center justify-center gap-2 bg-[#0D5C63]/95 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+        >
+          <ShoppingBag className="h-3.5 w-3.5 text-[#E6C98B]" />
+          Add to Bag
+        </button>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--ink-muted)' }}>
-          {item.category}
+      {/* Minimal Luxury Metadata */}
+      <div className="mt-4 flex flex-1 flex-col">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.2em]" style={{ color: 'var(--badge-ink)' }}>
+          {item.karat ?? '18K Saudi'}{item.weightGrams ? ` · ${item.weightGrams}` : ''}
         </p>
         <Link
           href={`/product/${item.slug}${qs}`}
-          className="font-heading mt-1 text-base sm:text-lg leading-snug hover:underline"
+          className="font-heading mt-1 text-base leading-snug tracking-[0.02em] hover:underline"
         >
           {item.name}
         </Link>
 
-        <div className="mt-3 flex items-baseline justify-between">
-          <span className="text-base font-extrabold">{formatPrice(item.price, 'AED')}</span>
-          <span className="text-[10px] font-semibold" style={{ color: 'var(--badge-ink)' }}>
+        <div className="mt-2 flex items-baseline justify-between">
+          <span className="text-sm font-bold">{formatPrice(item.price, 'AED')}</span>
+          <span className="text-[10px]" style={{ color: 'var(--ink-muted)' }}>
             4 × {formatTabbyInstallment(item.price)}
           </span>
         </div>
-
-        <div className="mt-auto pt-4 flex gap-2">
-          <button
-            type="button"
-            onClick={onAdd}
-            className="flex flex-1 items-center justify-center gap-1.5 py-2.5 text-[10px] font-bold uppercase tracking-[0.16em] transition-opacity hover:opacity-90"
-            style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-ink)' }}
-          >
-            <ShoppingBag className="h-3.5 w-3.5" />
-            Add to Bag
-          </button>
-          <Link
-            href={`/product/${item.slug}${qs}`}
-            aria-label={`View ${item.name}`}
-            className="flex h-9 w-9 items-center justify-center border transition-colors hover:border-[#C8A45D]"
-            style={{ borderColor: 'var(--border-strong)' }}
-          >
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
       </div>
-    </motion.div>
+    </motion.article>
   )
 }
 
@@ -145,23 +106,20 @@ export function NyrahVaultGrid({ brand, brandQuery }: NyrahVaultGridProps) {
   return (
     <section
       id="vault"
-      className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28"
     >
-      {/* Header + Fluid layoutId Tabs */}
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      {/* Header + Minimal Hairline Underline Tabs */}
+      <div className="flex flex-col gap-6 border-b pb-8 lg:flex-row lg:items-end lg:justify-between" style={{ borderColor: 'var(--border)' }}>
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#8A6925]">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#8A6925]">
             SHOP BY BUDGET &amp; KARAT
           </p>
-          <h2 className="font-heading mt-2 text-3xl sm:text-5xl tracking-[0.02em]">
+          <h2 className="font-heading mt-2.5 text-3xl sm:text-5xl font-medium tracking-[0.04em]">
             The Nyrah Vault
           </h2>
         </div>
 
-        <div
-          className="flex flex-wrap gap-1.5 border p-1.5"
-          style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--surface)' }}
-        >
+        <div className="flex flex-wrap gap-6">
           {TABS.map((tab) => {
             const active = activeTab === tab.id
             return (
@@ -169,48 +127,47 @@ export function NyrahVaultGrid({ brand, brandQuery }: NyrahVaultGridProps) {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className="relative px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] transition-colors"
-                style={{ color: active ? '#FAF9F6' : 'var(--ink)' }}
+                className="relative pb-2 text-[11px] font-semibold uppercase tracking-[0.18em] transition-opacity hover:opacity-75"
+                style={{ color: active ? 'var(--ink)' : 'var(--ink-muted)' }}
               >
+                <span>{tab.label}</span>
                 {active && (
                   <motion.span
-                    layoutId="nyrah-vault-pill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 bg-[#0D5C63]"
+                    layoutId="nyrah-vault-underline"
+                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                    className="absolute inset-x-0 bottom-0 h-[1.5px] bg-[#C8A45D]"
                   />
                 )}
-                <span className="relative z-10">{tab.label}</span>
               </button>
             )
           })}
         </div>
       </div>
 
-      {/* Vault Grid with Mejuri-inspired Peacock Teal Editorial Interruption Card */}
-      <motion.div layout className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Clean 4-Column Plinth Grid + Deep Emerald Editorial Manifesto Tile */}
+      <motion.div layout className="mt-12 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {filtered.map((item, idx) => (
             <React.Fragment key={item.id}>
               {idx === 3 && (
                 <motion.div
                   layout
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="flex flex-col justify-between border border-[#C8A45D]/70 p-6 text-[#FAF9F6]"
-                  style={{ backgroundColor: '#0D5C63' }}
+                  className="flex flex-col justify-between p-8 text-[#FAF9F6]"
+                  style={{ backgroundColor: '#0A3B3F' }}
                 >
                   <div>
-                    <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#E6C98B]">
+                    <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#E6C98B]">
                       <Sparkles className="h-3.5 w-3.5" />
-                      NYRAH SHOWROOM PROMISE
+                      THE MAISON PROMISE
                     </p>
-                    <h3 className="font-heading mt-4 text-2xl leading-snug tracking-wide">
+                    <h3 className="font-heading mt-5 text-2xl font-medium leading-snug tracking-[0.03em]">
                       0% Making Charges &amp; Complimentary NYRAH Perfume
                     </h3>
-                    <p className="mt-3 text-xs leading-relaxed text-white/80">
-                      Every purchase comes with transparent gram weight verification, Tabby
-                      4-payment flexibility, and our signature NYRAH 25ml Eau de Parfum or branded
-                      keepsake gift.
+                    <p className="mt-4 text-xs leading-relaxed text-white/75">
+                      Transparent gram weights, Tabby 4 interest-free payments, and our signature
+                      NYRAH 25ml Eau de Parfum on showroom &amp; WhatsApp purchases.
                     </p>
                   </div>
 
@@ -218,15 +175,15 @@ export function NyrahVaultGrid({ brand, brandQuery }: NyrahVaultGridProps) {
                     href={conciergeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center justify-center gap-2 bg-[#C8A45D] px-4 py-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#0A0F10] transition-opacity hover:opacity-90"
+                    className="mt-8 inline-flex items-center justify-center gap-2 border border-[#C8A45D] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E6C98B] transition-colors hover:bg-[#C8A45D] hover:text-[#061F22]"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
-                    Ask Al Karama Specialist
+                    Private Concierge
                   </a>
                 </motion.div>
               )}
 
-              <TiltJewelleryCard
+              <PlinthCard
                 item={item}
                 qs={qs}
                 onAdd={() => addItem(item, item.sizes?.[0] ?? 'Standard', true)}
