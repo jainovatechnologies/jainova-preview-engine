@@ -36,12 +36,14 @@ export function KarmaHeader({ brandQuery, onOpenBooking }: KarmaHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [solid, setSolid] = useState(false)
   const [hidden, setHidden] = useState(false)
+  const [showMobileBar, setShowMobileBar] = useState(false)
   const lastY = useRef(0)
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY
       setSolid(y > 40)
+      setShowMobileBar(y > 380)
       // hide on scroll down, reveal on scroll up (never hide near the top or while menus are open)
       if (y > 220 && y > lastY.current + 6) setHidden(true)
       else if (y < lastY.current - 6) setHidden(false)
@@ -51,6 +53,15 @@ export function KarmaHeader({ brandQuery, onOpenBooking }: KarmaHeaderProps) {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [mobileOpen])
 
   const homeHref = brandQuery ? `/?brand=${encodeURIComponent(brandQuery)}` : '/'
   const forceVisible = a11yOpen || mobileOpen
@@ -283,13 +294,14 @@ export function KarmaHeader({ brandQuery, onOpenBooking }: KarmaHeaderProps) {
         </div>
       )}
 
-      {/* Sticky mobile booking bar */}
+      {/* Sticky mobile booking bar (appears cleanly after hero on mobile only) */}
       <div
-        className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t px-4 py-3 backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t px-4 py-3 backdrop-blur-md transition-transform duration-300 md:hidden"
         style={{
           borderColor: 'var(--kc-border)',
           backgroundColor: colorMode === 'dark' ? 'rgba(20,16,27,0.92)' : 'rgba(244,238,230,0.94)',
           color: 'var(--kc-ink)',
+          transform: showMobileBar ? 'translateY(0)' : 'translateY(110%)',
         }}
       >
         <div className="min-w-0">

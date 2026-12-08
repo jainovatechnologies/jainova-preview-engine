@@ -4,6 +4,7 @@ import { HomeView } from '@/components/store/home-view'
 import { NyrahHomeView } from '@/src/brands/nyrah-gold/nyrah-home-view'
 import { VideshiVastraHomeView } from '@/src/brands/videshi-vastra/vv-home-view'
 import { KarmaHomeView } from '@/src/brands/karma-care/karma-home-view'
+import { ClasaHomeView } from '@/src/brands/clasa-cafe/clasa-home-view'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,6 +24,10 @@ export default async function HomePage({ searchParams }: PageProps) {
     brandQuery: params.brand,
     presetOverride: params.preset,
   })
+
+  if (brand.slug === 'clasa-cafe') {
+    return <ClasaHomeView brandQuery={params.brand ?? null} />
+  }
 
   if (brand.slug === 'karma-care') {
     return <KarmaHomeView brandQuery={params.brand ?? null} />

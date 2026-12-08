@@ -379,19 +379,22 @@ export function KarmaBookingFlow({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold text-[#FAF7F2] transition-opacity hover:opacity-90"
+                className="flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-center text-sm font-semibold text-[#FAF7F2] transition-opacity hover:opacity-90"
                 style={{ backgroundColor: 'var(--kc-plum)' }}
               >
-                <WhatsAppIcon className="h-4 w-4 text-[#86EFAC]" />
-                Confirm Confidentially on WhatsApp (+91 98214 77730)
+                <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#86EFAC]" />
+                <span>
+                  Confirm on WhatsApp
+                  <span className="hidden sm:inline"> (+91 98214 77730)</span>
+                </span>
               </a>
 
               <a
                 href={mailtoUrl}
-                className="flex w-full items-center justify-center gap-2 rounded-full border py-3 text-xs font-semibold transition-opacity hover:opacity-80"
+                className="flex w-full items-center justify-center gap-2 rounded-full border px-4 py-3 text-center text-xs font-semibold transition-opacity hover:opacity-80"
                 style={{ borderColor: 'var(--kc-border-strong)', color: 'var(--kc-ink)' }}
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4 shrink-0" />
                 Prefer Email? Send to admin@karmacare.in
               </a>
             </div>

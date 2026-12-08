@@ -192,13 +192,13 @@ export function KarmaHappeningsSnippets({ onOpenBooking }: KarmaHappeningsSnippe
             </h2>
 
             <div className="mt-8">
-              <div className="flex items-baseline justify-between">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                 <span className="text-xs font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--kc-ink-muted)' }}>
                   Slide to explore tiers
                 </span>
-                <span className="text-3xl font-extrabold tracking-tight" style={{ color: 'var(--kc-plum)' }}>
+                <span className="whitespace-nowrap text-3xl font-extrabold tracking-tight" style={{ color: 'var(--kc-plum)' }}>
                   ₹{slidingFee.toLocaleString('en-IN')}
-                  <span className="text-xs font-medium opacity-70"> / session</span>
+                  <span className="whitespace-nowrap text-xs font-medium opacity-70"> / session</span>
                 </span>
               </div>
 
@@ -539,6 +539,8 @@ export function KarmaHappeningsSnippets({ onOpenBooking }: KarmaHappeningsSnippe
                 className="mt-5 space-y-3"
               >
                 <input
+                  id="kc-note-name"
+                  name="name"
                   type="text"
                   required
                   value={name}
@@ -548,7 +550,9 @@ export function KarmaHappeningsSnippets({ onOpenBooking }: KarmaHappeningsSnippe
                   style={{ borderColor: 'var(--kc-border-strong)', backgroundColor: 'var(--kc-bg)' }}
                 />
                 <input
-                  type="email"
+                  id="kc-note-contact"
+                  name="contact"
+                  type="text"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email or phone (for reply)"
@@ -556,6 +560,8 @@ export function KarmaHappeningsSnippets({ onOpenBooking }: KarmaHappeningsSnippe
                   style={{ borderColor: 'var(--kc-border-strong)', backgroundColor: 'var(--kc-bg)' }}
                 />
                 <textarea
+                  id="kc-note-message"
+                  name="message"
                   rows={3}
                   required
                   value={note}
@@ -564,23 +570,23 @@ export function KarmaHappeningsSnippets({ onOpenBooking }: KarmaHappeningsSnippe
                   className="w-full rounded-xl border px-3.5 py-3 text-xs outline-none"
                   style={{ borderColor: 'var(--kc-border-strong)', backgroundColor: 'var(--kc-bg)' }}
                 />
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row">
                   <button
                     type="submit"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-bold text-white"
+                    className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-3 text-xs font-bold text-white"
                     style={{ backgroundColor: 'var(--kc-plum)' }}
                   >
-                    <Send className="h-3.5 w-3.5" />
+                    <Send className="h-3.5 w-3.5 shrink-0" />
                     Send confidential note
                   </button>
                   <a
                     href={buildWhatsAppUrl('919821477730', 'Hello Karma Care, I have a quick question before booking.')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border px-4 py-3 text-xs font-bold"
+                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border px-4 py-3 text-xs font-bold"
                     style={{ borderColor: 'var(--kc-border-strong)' }}
                   >
-                    <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
                     WhatsApp
                   </a>
                 </div>
