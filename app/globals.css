@@ -71,3 +71,24 @@ a,
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---- Karma Care bespoke keyframes ---- */
+@keyframes kc-aurora {
+  0%   { background-position: 0% 40%; }
+  50%  { background-position: 100% 60%; }
+  100% { background-position: 0% 40%; }
+}
+@keyframes kc-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+@keyframes kc-ring {
+  0%   { transform: scale(0.6); opacity: 0.55; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.kc-aurora { background-size: 220% 220%; animation: kc-aurora 14s ease-in-out infinite; }
+.kc-breathe { animation: kc-breathe 7s ease-in-out infinite; }
+.kc-ring { animation: kc-ring 6s ease-out infinite; }
+.kc-motion-off .kc-aurora,
+.kc-motion-off .kc-breathe,
+.kc-motion-off .kc-ring { animation: none !important; }

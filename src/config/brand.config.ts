@@ -2,6 +2,7 @@ import type { BrandConfig, ThemePresetId } from './types'
 import { videshiVastraBrand } from './brands/videshi-vastra'
 import { modaDonnaBrand } from './brands/moda-donna'
 import { nyrahGoldBrand } from './brands/nyrah-gold'
+import { karmaCareBrand } from './brands/karma-care'
 import { sampleEthnicBrand } from './brands/sample-royal-ethnic'
 import { sampleClinicBrand } from './brands/sample-clinical-trust'
 
@@ -17,6 +18,7 @@ export const BRAND_REGISTRY: BrandConfig[] = [
   videshiVastraBrand,
   modaDonnaBrand,
   nyrahGoldBrand,
+  karmaCareBrand,
   sampleEthnicBrand,
   sampleClinicBrand,
 ]
