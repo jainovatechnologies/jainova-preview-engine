@@ -4,6 +4,8 @@ import { modaDonnaBrand } from './brands/moda-donna'
 import { nyrahGoldBrand } from './brands/nyrah-gold'
 import { karmaCareBrand } from './brands/karma-care'
 import { clasaCafeBrand } from './brands/clasa-cafe'
+import { topThoughtBrand } from './brands/top-thought'
+import { pehnavaBrand } from './brands/pehnava'
 import { sampleEthnicBrand } from './brands/sample-royal-ethnic'
 import { sampleClinicBrand } from './brands/sample-clinical-trust'
 
@@ -21,6 +23,8 @@ export const BRAND_REGISTRY: BrandConfig[] = [
   nyrahGoldBrand,
   karmaCareBrand,
   clasaCafeBrand,
+  topThoughtBrand,
+  pehnavaBrand,
   sampleEthnicBrand,
   sampleClinicBrand,
 ]
