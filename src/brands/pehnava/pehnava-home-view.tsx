@@ -186,6 +186,7 @@ function PehnavaHomeInner({ brandQuery }: PehnavaHomeViewProps) {
         open={bagOpen}
         items={bag}
         onUpdateQty={updateQty}
+        onClearBag={() => setBag([])}
         onClose={() => setBagOpen(false)}
       />
     </>

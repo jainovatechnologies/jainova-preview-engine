@@ -29,7 +29,7 @@ export const pehnavaBrand: BrandConfig = {
     instagramHandle: '@pehnava_pure_ethnicity',
     policyLine: 'Transparent Fixed Pricing · Handcrafted in Jaipur · Pan-India Express Shipping',
     policyPills: ['4 Jaipur Boutiques', 'Fixed Transparent Pricing', 'Pan-India Shipping'],
-    paymentNote: 'Prepaid UPI & Cash on Delivery · Instant WhatsApp Order Tracking (+91 98297 30092)',
+    paymentNote: 'Secure Online Checkout (UPI, Cards & COD) · Pan-India Express Shipping & 7-Day Size Exchange',
     ratingBadge: 'Meta Verified · Visited by Jaipur Royalty',
   },
   hero: {
